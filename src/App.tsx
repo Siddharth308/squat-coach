@@ -23,6 +23,13 @@ interface Analysis {
   base: Measurements;
 }
 
+/** Suggested test clip. Linked, not hosted: the footage belongs to its creator. */
+const SAMPLE_VIDEO = {
+  url: "https://www.youtube.com/shorts/TRvg083BrXY",
+  title: "Back Squat (side view)",
+  credit: "FostaFit",
+};
+
 type Stage =
   | { kind: "idle" }
   | { kind: "checking"; fileName: string }
@@ -145,6 +152,15 @@ export default function App() {
               <li><b>Framing:</b> the whole body and both ends of the bar in frame for every rep.</li>
               <li><b>Privacy:</b> the video is analysed in your browser and is never uploaded. Only the measured numbers (angles, distances, times) are sent to the server to write the feedback.</li>
             </ul>
+          </div>
+          <div className="sample">
+            <h2>Need a video to try?</h2>
+            <p>
+              This side-view back squat works well:{" "}
+              <a href={SAMPLE_VIDEO.url} target="_blank" rel="noopener noreferrer">{SAMPLE_VIDEO.title}</a>{" "}
+              ({SAMPLE_VIDEO.credit}, YouTube, about 8 seconds). Save it to your device as an MP4, then choose it above.
+              The video belongs to its creator; this app does not host a copy.
+            </p>
           </div>
         </section>
       )}
