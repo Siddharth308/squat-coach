@@ -1,0 +1,287 @@
+{
+  "skillVersion": "0.1.0",
+  "source": {
+    "document": "Document_for_skill.pdf (appended to AI_Engineer_Hiring_Assignment.pdf)",
+    "pageConvention": "refPage = page of the reference document (1-35); pdfPage = page of the combined PDF (refPage + 3)"
+  },
+  "rules": [
+    {
+      "id": "depth",
+      "criterion": "At the bottom of each rep, the hips drop below the level of the top of the kneecaps (below parallel).",
+      "sources": [
+        {
+          "refPage": 15,
+          "pdfPage": 18,
+          "section": "Squat Depth – Safety and Importance",
+          "quote": "Correctly is deep, with hips dropping below level with the top of the patellas"
+        },
+        {
+          "refPage": 2,
+          "pdfPage": 5,
+          "section": "Figure 2-1",
+          "quote": "The B side of the plane formed by these two points must drop below parallel with the ground."
+        }
+      ],
+      "sideView": "estimate",
+      "measurement": "depth_margin: vertical distance of the hip landmark below the knee landmark at the bottom frame, as a fraction of thigh length (positive = hip below knee)",
+      "documentThreshold": "Hip crease (point B) below the top of the patella (point A). Geometric; the document gives no numeric tolerance.",
+      "appAssumptions": [
+        "The pose model gives the hip joint centre and the knee joint centre, not the hip crease or the top of the patella. Both proxies are estimates.",
+        "Result is 'meets' only if the hip is below the knee by more than the measured landmark noise for that rep, 'does not meet' only if it is above by more than the noise; otherwise 'cannot assess'."
+      ],
+      "feedback": [
+        {
+          "text": "Commit to full depth: the hips must drop below the top of the kneecap on every rep.",
+          "refPage": 33,
+          "pdfPage": 36
+        },
+        {
+          "text": "A squat that stops above parallel is usually caused by not shoving the knees out, not looking down, or a stance that is too narrow or too wide.",
+          "refPage": 35,
+          "pdfPage": 38
+        }
+      ],
+      "verifiedBy": null,
+      "check": {
+        "metric": "depth_margin",
+        "kind": "at_least",
+        "threshold": 0,
+        "tolerance": "depth_noise",
+        "withinTolerance": "cannot_assess"
+      }
+    },
+    {
+      "id": "bar_over_midfoot",
+      "criterion": "The bar stays vertically over the middle of the foot, especially at the bottom of the rep.",
+      "sources": [
+        {
+          "refPage": 8,
+          "pdfPage": 11,
+          "section": "Loaded Human Movement (Figure 2-5)",
+          "quote": "the midfoot is exactly halfway between either end of the sole of the shoe"
+        },
+        {
+          "refPage": 11,
+          "pdfPage": 14,
+          "section": "Loaded Human Movement",
+          "quote": "“good technique” in barbell training is easily and understandably defined as the ability of the lifter to keep the bar vertically aligned with the balance point"
+        },
+        {
+          "refPage": 32,
+          "pdfPage": 35,
+          "section": "Figure 2-22",
+          "quote": "Flopping forward allows the bar to drop forward of the midfoot."
+        }
+      ],
+      "sideView": "estimate",
+      "measurement": "bar_midfoot_offset: horizontal distance from the bar to the midfoot (halfway between heel and toe landmarks) at the bottom frame, as a fraction of foot length (positive = bar forward of midfoot)",
+      "documentThreshold": "Bar directly over the midfoot. No numeric tolerance; the document notes that at light weights the bar may sit forward of the midfoot in a stable position (refPage 8).",
+      "appAssumptions": [
+        "Bar position is the centre of the weight plate. The user marks the plate once; the app follows its rim through the video. The plate centre is the bar's end, so it is a direct estimate of the bar, but it sits nearer the camera than the feet, so perspective can shift it slightly.",
+        "The app treats an offset within ±25% of foot length as 'over the midfoot' (about the length of the arch). This tolerance is an app assumption, not a document number.",
+        "Because the load is unknown, a forward offset is reported with the document's light-weight caveat.",
+        "If the plate was not marked or not tracked on the bottom frame, the result is 'cannot assess'."
+      ],
+      "feedback": [
+        {
+          "text": "Keep the bar balanced over the middle of the foot all the way down and up; your weight should stay over the middle of the feet.",
+          "refPage": 32,
+          "pdfPage": 35
+        }
+      ],
+      "verifiedBy": null,
+      "check": {
+        "metric": "bar_midfoot_offset",
+        "kind": "abs_at_most",
+        "threshold": 0.25
+      }
+    },
+    {
+      "id": "bar_path_vertical",
+      "criterion": "The bar moves in a straight vertical line through the rep.",
+      "sources": [
+        {
+          "refPage": 6,
+          "pdfPage": 9,
+          "section": "Loaded Human Movement",
+          "quote": "a straight vertical line is also the most efficient bar path"
+        },
+        {
+          "refPage": 11,
+          "pdfPage": 14,
+          "section": "Loaded Human Movement",
+          "quote": "Keeping the 315-pound bar directly over the midfoot through the complete range of motion (ROM) constitutes the most efficient way the work should be done"
+        }
+      ],
+      "sideView": "estimate",
+      "measurement": "bar_horizontal_range: the bar's maximum minus minimum horizontal position during the rep, as a fraction of foot length",
+      "documentThreshold": "A straight vertical line. No numeric tolerance.",
+      "appAssumptions": [
+        "Bar position is the centre of the weight plate. The user marks the plate once; the app follows its rim through the video. The plate centre is the bar's end, so it is a direct estimate of the bar, but it sits nearer the camera than the feet, so perspective can shift it slightly.",
+        "The app treats horizontal travel within 25% of foot length as vertical. This tolerance is an app assumption, not a document number.",
+        "If the plate is tracked on less than 80% of the rep's frames, the result is 'cannot assess'."
+      ],
+      "feedback": [
+        {
+          "text": "Any forward or backward drift of the bar is wasted effort; keep it moving straight up and down over the midfoot.",
+          "refPage": 6,
+          "pdfPage": 9
+        }
+      ],
+      "verifiedBy": null,
+      "check": {
+        "metric": "bar_horizontal_range",
+        "kind": "at_most",
+        "threshold": 0.25
+      }
+    },
+    {
+      "id": "hip_drive",
+      "criterion": "The lifter drives the hips straight up out of the bottom, keeping the back angle, rather than lifting the chest first.",
+      "sources": [
+        {
+          "refPage": 32,
+          "pdfPage": 35,
+          "section": "The Empty Bar / Figure 2-22",
+          "quote": "driving your butt straight up, not forward, out of the bottom"
+        },
+        {
+          "refPage": 32,
+          "pdfPage": 35,
+          "section": "Figure 2-22",
+          "quote": "The back angle during the drive up from the bottom is critical to the correct use of the hips."
+        },
+        {
+          "refPage": 35,
+          "pdfPage": 38,
+          "section": "The Important Things You're Going to Do Wrong",
+          "quote": "Hip drive: You will lift your chest instead of driving your hips up."
+        }
+      ],
+      "sideView": "assessable",
+      "measurement": "back_angle_change_early_ascent: change in the angle of the hip-to-plate-centre line above horizontal, between the bottom frame and the point where the hips have risen 25% of the rep's range (positive = back became more upright)",
+      "documentThreshold": "Hips lead and the back angle is held out of the bottom; lifting the chest first makes the back angle too vertical. No numeric tolerance.",
+      "appAssumptions": [
+        "The back angle is estimated from the hip landmark to the plate centre, because the bar sits on the upper back and the plate hides the shoulder landmark. It needs the plate to be marked; otherwise the result is 'cannot assess'.",
+        "The app treats an increase in torso angle of more than 10 degrees in the first quarter of the ascent as 'chest lifted first'. This tolerance is an app assumption, not a document number."
+      ],
+      "feedback": [
+        {
+          "text": "Think about driving your hips straight up out of the bottom instead of lifting your chest, and keep looking down at a spot on the floor.",
+          "refPage": 23,
+          "pdfPage": 26
+        },
+        {
+          "text": "Lifting the chest kills your power out of the bottom by making your back angle too vertical.",
+          "refPage": 35,
+          "pdfPage": 38
+        }
+      ],
+      "verifiedBy": null,
+      "check": {
+        "metric": "back_angle_change_early_ascent",
+        "kind": "at_most",
+        "threshold": 10
+      }
+    },
+    {
+      "id": "stance",
+      "criterion": "Heels about shoulder-width apart with the toes pointed out about 30 degrees.",
+      "sources": [
+        {
+          "refPage": 19,
+          "pdfPage": 22,
+          "section": "Learning to Squat",
+          "quote": "the heels about shoulder width apart and the toes pointed out at about 30 degrees"
+        }
+      ],
+      "sideView": "not_assessable",
+      "reason": "Stance width and toe angle need a front or overhead view.",
+      "feedback": [],
+      "verifiedBy": null
+    },
+    {
+      "id": "knees_out",
+      "criterion": "Knees shoved out so the thighs track parallel to the feet.",
+      "sources": [
+        {
+          "refPage": 33,
+          "pdfPage": 36,
+          "section": "The Empty Bar",
+          "quote": "your knees are tracking parallel to your feet"
+        },
+        {
+          "refPage": 35,
+          "pdfPage": 38,
+          "section": "The Important Things You're Going to Do Wrong",
+          "quote": "Knee position: You will fail to shove your knees out as you start down."
+        }
+      ],
+      "sideView": "not_assessable",
+      "reason": "Knees moving outward is sideways motion; a side view cannot see it.",
+      "feedback": [],
+      "verifiedBy": null
+    },
+    {
+      "id": "eye_gaze",
+      "criterion": "Chin slightly down, eyes on a point on the floor about 4–5 feet ahead.",
+      "sources": [
+        {
+          "refPage": 24,
+          "pdfPage": 27,
+          "section": "Learning to Squat",
+          "quote": "Put your chin down slightly and look at a point on the floor 4 or 5 feet in front of you."
+        }
+      ],
+      "sideView": "not_assessable",
+      "reason": "Gaze direction cannot be measured reliably from a side-view video at typical resolution.",
+      "feedback": [],
+      "verifiedBy": null
+    },
+    {
+      "id": "bar_placement",
+      "criterion": "Bar in the lowest secure position on the back, just below the spine of the scapula.",
+      "sources": [
+        {
+          "refPage": 13,
+          "pdfPage": 16,
+          "section": "Loaded Human Movement",
+          "quote": "right below the spine of the scapula"
+        }
+      ],
+      "sideView": "not_assessable",
+      "reason": "The bar's position relative to the shoulder blade is not visible from the side.",
+      "feedback": [],
+      "verifiedBy": null
+    },
+    {
+      "id": "grip",
+      "criterion": "Grip width and wrist alignment on the bar.",
+      "sources": [
+        {
+          "refPage": 28,
+          "pdfPage": 31,
+          "section": "Figure 2-17",
+          "quote": "A comparison of wide and narrow grips"
+        },
+        {
+          "refPage": 29,
+          "pdfPage": 32,
+          "section": "Figure 2-18",
+          "quote": "Wrist alignment on the bar"
+        }
+      ],
+      "sideView": "not_assessable",
+      "reason": "Grip width and wrist angle need a rear or close-up view.",
+      "feedback": [],
+      "verifiedBy": null
+    }
+  ],
+  "checkSemantics": {
+    "at_least": "meets if value > threshold + tolerance; does_not_meet if value < threshold - tolerance; otherwise the 'withinTolerance' result",
+    "at_most": "meets if value <= threshold; otherwise does_not_meet",
+    "abs_at_most": "meets if |value| <= threshold; otherwise does_not_meet",
+    "missing": "if the metric is null, or the rep has problems, the result is cannot_assess",
+    "note": "Thresholds here restate the appAssumptions above in machine-readable form. Edit both together."
+  }
+}

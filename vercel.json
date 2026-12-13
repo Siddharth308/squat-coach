@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "functions": {
+    "api/assess.ts": {
+      "includeFiles": "skill/**",
+      "maxDuration": 120
+    }
+  }
+}
