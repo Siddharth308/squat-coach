@@ -23,7 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 public/mediapipe/
-public/test-videos
 docs/evidence/*.bin
 
 # Secrets and deploy state

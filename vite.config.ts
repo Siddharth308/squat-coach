@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 
@@ -62,11 +62,32 @@ function apiRoutes(): Plugin {
   }
 }
 
+/**
+ * Dev-only: serves ../test-videos at /test-videos. Kept out of public/ so the downloaded
+ * videos are never copied into a production build or uploaded on deploy.
+ */
+function testVideos(): Plugin {
+  return {
+    name: 'test-videos',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/test-videos', (req, res, next) => {
+        const name = basename(decodeURIComponent(new URL(req.url ?? '', 'http://x').pathname))
+        const file = join(server.config.root, '..', 'test-videos', name)
+        if (!/\.(mp4|webm|mov)$/.test(name) || !existsSync(file)) return next()
+        res.setHeader('content-type', name.endsWith('.webm') ? 'video/webm' : 'video/mp4')
+        res.setHeader('content-length', String(statSync(file).size))
+        createReadStream(file).pipe(res)
+      })
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   // Make ANTHROPIC_API_KEY from .env.local (gitignored) visible to the dev API route. Never exposed to the browser:
   // only VITE_-prefixed variables reach client code.
   const env = loadEnv(mode, process.cwd(), 'ANTHROPIC_')
   for (const [k, v] of Object.entries(env)) process.env[k] ??= v
-  return { plugins: [react(), evidenceSaver(), apiRoutes()] }
+  return { plugins: [react(), evidenceSaver(), apiRoutes(), testVideos()] }
 })

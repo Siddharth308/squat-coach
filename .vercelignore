@@ -1,0 +1,6 @@
+public/test-videos
+docs
+tests
+evals/results
+*.bin
+.env*
