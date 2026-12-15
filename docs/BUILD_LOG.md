@@ -89,11 +89,41 @@ Evidence: `docs/evidence/{common,oblique,frontsquat}-bar-rep*-frames.jpg` (yello
 
 ## Evals
 - `evals/cases.ts`: 8 cases (clean rep, shallow, borderline, not side-on, bar forward and drifting, chest first, bar not marked, rule edit). `tests/assess.test.ts` checks their deterministic verdicts, the real common and oblique runs, and the validator against hand-made bad outputs (wrong verdict, made-up page, invented "7 cm", unknown rule, duplicate, missing finding, feedback on an unassessable rule, bad summary page, network failure). **33 tests pass.**
-- `npm run eval` (`evals/live.eval.ts`): the same cases through Claude. Reports raw agreement (the model's own verdicts vs the measurements, before the validator), the validator's corrections, time and cost. **Not run yet: needs ANTHROPIC_API_KEY.**
+- `npm run eval` (`evals/live.eval.ts`): the same cases through Claude. Reports raw agreement (the model's own verdicts vs the measurements, before the validator), the validator's corrections, time and cost. **Run on 2026-12-15 (`claude-opus-5-5`, effort medium; `evals/results/2026-12-15T08-28-16.json`):**
+- Raw agreement: 72/72 verdicts.
+- Validator corrections: 0. All 8 expected checks passed.
+- Time: 8–14 s per case.
+- Cost: $0.280 in total. That is about $0.023–0.029 per case when the cached skill prompt is reused. The first case pays for writing the cache, at $0.056. The rule-edit case changes the system prompt, so it writes a new cache, at $0.063.
+- My earlier estimate of about $0.65 was 2.3× too high.
+
+### Agent run of the skill (2026-12-15, no API key)
+With no API key available, Claude (Opus 5.5) ran the skill by hand in a Claude Code session, to show that an agent can follow `SKILL.md` as written.
+- **Inputs:** `evals/agent-session/dump.ts` wrote the exact user message the live writer would send for each case (`evals/agent-session/inputs/`). The run covered the 8 eval cases plus the real common and oblique videos.
+- **Output:** the agent wrote the findings for the four side-view checks and every summary itself (`evals/agent-session/outputs/agent-outputs.json`). The five side-view-blind rules were filled in with each rule's own `reason`, as SKILL.md step 1 instructs.
+- **Scoring:** `evals/agent-session/score.ts` scored the output the same way as `live.eval.ts`. Results are in `evals/results/agent-session-2026-12-15.json`.
+
+**Result:** raw agreement was 117/117 verdicts, with 0 validator corrections and 0 misses on the cases' expected checks.
+
+**How much this proves:**
+- It is not a blind test. The same agent wrote the cases, the checks and the validator, and saw the case names. It shows the skill can be followed as written; it does not predict how a fresh model will do.
+- It is not the production path. The live app calls the API through `api/_claude.ts`. That path was measured separately by `npm run eval` (72/72, above).
+- The validator's ability to catch bad output is tested separately, in the 9 validator tests above.
 
 Common sample, rules-only result: depth cannot assess on both reps (within noise); bar over midfoot and bar path do not meet (37%/28% forward, 35%/41% drift, both against app tolerances); hip drive meets (+4°, +4°); the 5 side-view-blind criteria cannot assess.
+
+### Per-video cost, measured (2026-12-15)
+One real call on the common sample's measurements (2 reps), using `evals/agent-session/one-video.ts`:
+- $0.092 with a cache write;
+- $0.059 with a cache read.
+
+That is 7,107 input tokens and 2,700–2,900 output tokens, with 0 validator corrections both times.
 
 ## Mistakes caught in Phase 4
 11. **SKILL.md promised inputs that don't exist.** It told the model to expect a confidence score and an observed/estimated flag per measurement; the app sends neither. Rewritten to match the real facts and the `check` field.
 12. **Explanation contradicted the verdict after a rule edit.** With "within noise counts as meets", the template still said "the app cannot tell". Caught by running the live rule-edit demo, not by the tests. Template fixed.
 13. **Summary named the criterion, not the fix** ("most important to fix: the bar stays vertically over…"). Now quotes the rule's own feedback cue with its page.
+14. **The default plate mark tracked the wrong thing.** Found while testing the new results UI. The marker started on the shoulder landmark, about 67 px below the plate centre on the common sample, which is beyond the tracker's snap. Pressing "Track the bar" without moving it reported the bar 138% of foot length ahead; the correct figure is 37%. Fix: `findPlate` searches around the shoulder for the most plate-like rim and places the circle there. The UI says whether it found a plate or needs the user to place the circle.
+15. **First version of `findPlate` picked the far plate on the angled video.** Both plates were in view, and on that frame the far one won. Fix: among circles scoring at least 75% of the best, take the largest, since the near plate always looks bigger. Checked by pressing Track without touching the circle on all three clips:
+    - common: 118/118 frames tracked, 36%;
+    - oblique: near plate, 176/176;
+    - front squat: 114/208, stopping at the camera cut as before.

@@ -30,6 +30,8 @@ export const BAR_PARAMS = {
   edgeThreshold: 12,
   /** A frame counts as tracked when at least this fraction of the rim shows an edge. */
   minSupport: 0.3,
+  /** findPlate: circles scoring at least this share of the best count as plates; the largest wins. */
+  plateFindRatio: 0.75,
   /** Stop tracking in one direction after this many consecutive lost frames. */
   maxConsecutiveMisses: 5,
   /** Search radius per frame, as a fraction of the plate radius. */
@@ -180,3 +182,49 @@ export function trackBar(
   return out;
 }
 
+
+/**
+ * Finds the most plate-like circle near a guess on one frame, to pre-place the marker.
+ * The pose model only gives the shoulder, and the plate centre can sit a plate-radius or more
+ * away from it: too far for trackBar's snap (see docs/BUILD_LOG.md), so a user who accepts an
+ * unmoved guess would track the wrong thing. This searches a window around the guess, at radii
+ * within ±35% of the expected plate radius. Coordinates are video pixels.
+ * Returns null when nothing in the window has enough rim support; the UI then keeps the guess
+ * and the user must place the circle.
+ */
+export function findPlate(
+  gray: GrayFrames,
+  frame: number,
+  around: { x: number; y: number },
+  radius: number,
+  window: { left: number; right: number; up: number; down: number },
+): { x: number; y: number; radius: number; support: number } | null {
+  const { width: w, height: h, scale } = gray;
+  const g = sobel(gray.data[frame], w, h);
+  const r0 = radius / scale;
+  const step = Math.max(1, Math.round(r0 / 12));
+  const cx = Math.round(around.x / scale);
+  const cy = Math.round(around.y / scale);
+  const candidates: { x: number; y: number; r: number; strength: number }[] = [];
+  for (let r = Math.max(4, r0 * 0.65); r <= r0 * 1.35; r += Math.max(1, r0 / 15)) {
+    for (let y = cy - Math.round(window.up / scale); y <= cy + Math.round(window.down / scale); y += step) {
+      for (let x = cx - Math.round(window.left / scale); x <= cx + Math.round(window.right / scale); x += step) {
+        const s = rimScore(g, w, h, x, y, r);
+        if (s.support >= BAR_PARAMS.minSupport) candidates.push({ x, y, r, strength: s.strength });
+      }
+    }
+  }
+  if (!candidates.length) return null;
+  // Both plates can be in view (the far one past the lifter's head on an angled shot), and the far
+  // one can have the cleaner edge. The near plate, the one to track, always looks bigger, so take
+  // the largest circle among those scoring close to the best.
+  const top = Math.max(...candidates.map((c) => c.strength));
+  let best = candidates[0];
+  for (const c of candidates) {
+    if (c.strength < top * BAR_PARAMS.plateFindRatio) continue;
+    if (best.strength < top * BAR_PARAMS.plateFindRatio || c.r > best.r || (c.r === best.r && c.strength > best.strength)) best = c;
+  }
+  if (!best) return null;
+  const c = bestCentre(g, w, h, best.x, best.y, best.r, step);
+  return { x: c.x * scale, y: c.y * scale, radius: best.r * scale, support: c.support };
+}

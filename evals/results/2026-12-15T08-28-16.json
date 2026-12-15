@@ -1,0 +1,2032 @@
+[
+  {
+    "case": "clean rep: deep, bar over midfoot, vertical path, hips lead",
+    "model": "claude-opus-5-5",
+    "rawAgreement": "9/9",
+    "corrections": [],
+    "seconds": 10.75,
+    "costUsd": 0.0564,
+    "summary": "One rep was analysed, and it met every check a side view can assess. It reached depth below parallel (refPage 15), kept the bar over the midfoot on a near-vertical path (refPages 8, 6), and drove the hips up without lifting the chest first (refPage 32), so nothing stands out to fix. Stance, knee tracking, gaze, bar placement and grip could not be assessed because they need front, rear or close-up views.",
+    "findings": [
+      {
+        "rep": 1,
+        "ruleId": "depth",
+        "criterion": "At the bottom of each rep, the hips drop below the level of the top of the kneecaps (below parallel).",
+        "sources": [
+          {
+            "refPage": 15,
+            "pdfPage": 18,
+            "section": "Squat Depth – Safety and Importance",
+            "quote": "Correctly is deep, with hips dropping below level with the top of the patellas"
+          },
+          {
+            "refPage": 2,
+            "pdfPage": 5,
+            "section": "Figure 2-1",
+            "quote": "The B side of the plane formed by these two points must drop below parallel with the ground."
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.15,
+        "measurementName": "depth_margin",
+        "explanation": "At the bottom, your hip was below your knee by 15% of thigh length, well beyond the measured landmark noise of 4.3%, so the squat reached below parallel (refPage 15). The noise margin used to decide this is an app assumption, not a document number.",
+        "feedback": [],
+        "uncertainty": "The pose model uses hip and knee joint centres as proxies for the hip crease and the top of the kneecap."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_over_midfoot",
+        "criterion": "The bar stays vertically over the middle of the foot, especially at the bottom of the rep.",
+        "sources": [
+          {
+            "refPage": 8,
+            "pdfPage": 11,
+            "section": "Loaded Human Movement (Figure 2-5)",
+            "quote": "the midfoot is exactly halfway between either end of the sole of the shoe"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "“good technique” in barbell training is easily and understandably defined as the ability of the lifter to keep the bar vertically aligned with the balance point"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "Flopping forward allows the bar to drop forward of the midfoot."
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.05,
+        "measurementName": "bar_midfoot_offset",
+        "explanation": "At the bottom, the bar was 5% of foot length forward of the midfoot, within the app's ±25% tolerance for 'over the midfoot' (refPages 8, 11). The tolerance is an app assumption; the document says only 'directly over the midfoot'.",
+        "feedback": [],
+        "uncertainty": "The plate sits nearer the camera than the feet, so perspective may shift the bar position slightly."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_path_vertical",
+        "criterion": "The bar moves in a straight vertical line through the rep.",
+        "sources": [
+          {
+            "refPage": 6,
+            "pdfPage": 9,
+            "section": "Loaded Human Movement",
+            "quote": "a straight vertical line is also the most efficient bar path"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "Keeping the 315-pound bar directly over the midfoot through the complete range of motion (ROM) constitutes the most efficient way the work should be done"
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.12,
+        "measurementName": "bar_horizontal_range",
+        "explanation": "The bar's total horizontal travel during the rep was 12% of foot length, within the app's 25% tolerance for a vertical path (refPage 6). The tolerance is an app assumption, not a document number.",
+        "feedback": [],
+        "uncertainty": "Bar position comes from tracking the plate centre, which may be affected slightly by perspective."
+      },
+      {
+        "rep": 1,
+        "ruleId": "hip_drive",
+        "criterion": "The lifter drives the hips straight up out of the bottom, keeping the back angle, rather than lifting the chest first.",
+        "sources": [
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "The Empty Bar / Figure 2-22",
+            "quote": "driving your butt straight up, not forward, out of the bottom"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "The back angle during the drive up from the bottom is critical to the correct use of the hips."
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Hip drive: You will lift your chest instead of driving your hips up."
+          }
+        ],
+        "result": "meets",
+        "frame": 38,
+        "timeSec": 2.53,
+        "measuredValue": 3,
+        "measurementName": "back_angle_change_early_ascent",
+        "explanation": "Your back angle rose by only 3 degrees, from 57 to 60 degrees, in the first quarter of the ascent. This is within the app's 10-degree limit, so the hips led out of the bottom (refPage 32). The 10-degree limit is an app assumption.",
+        "feedback": [],
+        "uncertainty": "The back angle is estimated from the hip to the plate centre rather than to the shoulder."
+      },
+      {
+        "rep": 1,
+        "ruleId": "stance",
+        "criterion": "Heels about shoulder-width apart with the toes pointed out about 30 degrees.",
+        "sources": [
+          {
+            "refPage": 19,
+            "pdfPage": 22,
+            "section": "Learning to Squat",
+            "quote": "the heels about shoulder width apart and the toes pointed out at about 30 degrees"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Stance width and toe angle need a front or overhead view.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "knees_out",
+        "criterion": "Knees shoved out so the thighs track parallel to the feet.",
+        "sources": [
+          {
+            "refPage": 33,
+            "pdfPage": 36,
+            "section": "The Empty Bar",
+            "quote": "your knees are tracking parallel to your feet"
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Knee position: You will fail to shove your knees out as you start down."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Knees moving outward is sideways motion; a side view cannot see it.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "eye_gaze",
+        "criterion": "Chin slightly down, eyes on a point on the floor about 4–5 feet ahead.",
+        "sources": [
+          {
+            "refPage": 24,
+            "pdfPage": 27,
+            "section": "Learning to Squat",
+            "quote": "Put your chin down slightly and look at a point on the floor 4 or 5 feet in front of you."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Gaze direction cannot be measured reliably from a side-view video at typical resolution.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_placement",
+        "criterion": "Bar in the lowest secure position on the back, just below the spine of the scapula.",
+        "sources": [
+          {
+            "refPage": 13,
+            "pdfPage": 16,
+            "section": "Loaded Human Movement",
+            "quote": "right below the spine of the scapula"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "The bar's position relative to the shoulder blade is not visible from the side.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "grip",
+        "criterion": "Grip width and wrist alignment on the bar.",
+        "sources": [
+          {
+            "refPage": 28,
+            "pdfPage": 31,
+            "section": "Figure 2-17",
+            "quote": "A comparison of wide and narrow grips"
+          },
+          {
+            "refPage": 29,
+            "pdfPage": 32,
+            "section": "Figure 2-18",
+            "quote": "Wrist alignment on the bar"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Grip width and wrist angle need a rear or close-up view.",
+        "feedback": [],
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "case": "shallow rep",
+    "model": "claude-opus-5-5",
+    "rawAgreement": "9/9",
+    "corrections": [],
+    "seconds": 10.267,
+    "costUsd": 0.0284,
+    "summary": "One rep was analysed: the bar stayed over your midfoot, moved in a near-vertical line, and your hips led out of the bottom. The most important fix is depth: your hips stayed clearly above your knees, so commit to dropping below the top of the kneecap on every rep (page 33). Stance, knee tracking, gaze, bar placement and grip could not be checked because they need a front, rear or close-up view.",
+    "findings": [
+      {
+        "rep": 1,
+        "ruleId": "depth",
+        "criterion": "At the bottom of each rep, the hips drop below the level of the top of the kneecaps (below parallel).",
+        "sources": [
+          {
+            "refPage": 15,
+            "pdfPage": 18,
+            "section": "Squat Depth – Safety and Importance",
+            "quote": "Correctly is deep, with hips dropping below level with the top of the patellas"
+          },
+          {
+            "refPage": 2,
+            "pdfPage": 5,
+            "section": "Figure 2-1",
+            "quote": "The B side of the plane formed by these two points must drop below parallel with the ground."
+          }
+        ],
+        "result": "does_not_meet",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": -0.2,
+        "measurementName": "depth_margin",
+        "explanation": "At the bottom, your hip was 0.2 thigh-lengths above your knee (depth margin -0.2), which is well beyond the measured landmark noise of 0.043, so the squat stopped above parallel (refPage 15). The noise band is an app assumption, not a document number.",
+        "feedback": [
+          {
+            "text": "Commit to full depth: the hips must drop below the top of the kneecap on every rep.",
+            "refPage": 33,
+            "pdfPage": 36
+          },
+          {
+            "text": "A squat that stops above parallel is usually caused by not shoving the knees out, not looking down, or a stance that is too narrow or too wide.",
+            "refPage": 35,
+            "pdfPage": 38
+          }
+        ],
+        "uncertainty": "The pose model uses the hip and knee joint centres as stand-ins for the hip crease and top of the kneecap, but the shortfall is far larger than the noise."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_over_midfoot",
+        "criterion": "The bar stays vertically over the middle of the foot, especially at the bottom of the rep.",
+        "sources": [
+          {
+            "refPage": 8,
+            "pdfPage": 11,
+            "section": "Loaded Human Movement (Figure 2-5)",
+            "quote": "the midfoot is exactly halfway between either end of the sole of the shoe"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "“good technique” in barbell training is easily and understandably defined as the ability of the lifter to keep the bar vertically aligned with the balance point"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "Flopping forward allows the bar to drop forward of the midfoot."
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.05,
+        "measurementName": "bar_midfoot_offset",
+        "explanation": "At the bottom the bar was 5% of foot length forward of midfoot, inside the app's ±25% tolerance (an app assumption, not a document number), so it was over the midfoot (refPage 8, 11).",
+        "feedback": [],
+        "uncertainty": "The plate sits nearer the camera than the feet, so perspective may shift the bar estimate slightly."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_path_vertical",
+        "criterion": "The bar moves in a straight vertical line through the rep.",
+        "sources": [
+          {
+            "refPage": 6,
+            "pdfPage": 9,
+            "section": "Loaded Human Movement",
+            "quote": "a straight vertical line is also the most efficient bar path"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "Keeping the 315-pound bar directly over the midfoot through the complete range of motion (ROM) constitutes the most efficient way the work should be done"
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.12,
+        "measurementName": "bar_horizontal_range",
+        "explanation": "The bar's horizontal travel over the rep was 12% of foot length, within the app's 25% tolerance (an app assumption, not a document number), so the path was close to vertical (refPage 6).",
+        "feedback": [],
+        "uncertainty": "Bar position is estimated from the plate centre, which perspective can shift slightly."
+      },
+      {
+        "rep": 1,
+        "ruleId": "hip_drive",
+        "criterion": "The lifter drives the hips straight up out of the bottom, keeping the back angle, rather than lifting the chest first.",
+        "sources": [
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "The Empty Bar / Figure 2-22",
+            "quote": "driving your butt straight up, not forward, out of the bottom"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "The back angle during the drive up from the bottom is critical to the correct use of the hips."
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Hip drive: You will lift your chest instead of driving your hips up."
+          }
+        ],
+        "result": "meets",
+        "frame": 38,
+        "timeSec": 2.53,
+        "measuredValue": 3,
+        "measurementName": "back_angle_change_early_ascent",
+        "explanation": "Your back angle went from 57 to 60 degrees in the first quarter of the ascent, a 3-degree change, under the app's 10-degree limit (an app assumption, not a document number), so the hips led rather than the chest (refPage 32).",
+        "feedback": [],
+        "uncertainty": "The back angle is estimated from the hip to the plate centre rather than the shoulder."
+      },
+      {
+        "rep": 1,
+        "ruleId": "stance",
+        "criterion": "Heels about shoulder-width apart with the toes pointed out about 30 degrees.",
+        "sources": [
+          {
+            "refPage": 19,
+            "pdfPage": 22,
+            "section": "Learning to Squat",
+            "quote": "the heels about shoulder width apart and the toes pointed out at about 30 degrees"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Stance width and toe angle need a front or overhead view.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "knees_out",
+        "criterion": "Knees shoved out so the thighs track parallel to the feet.",
+        "sources": [
+          {
+            "refPage": 33,
+            "pdfPage": 36,
+            "section": "The Empty Bar",
+            "quote": "your knees are tracking parallel to your feet"
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Knee position: You will fail to shove your knees out as you start down."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Knees moving outward is sideways motion; a side view cannot see it.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "eye_gaze",
+        "criterion": "Chin slightly down, eyes on a point on the floor about 4–5 feet ahead.",
+        "sources": [
+          {
+            "refPage": 24,
+            "pdfPage": 27,
+            "section": "Learning to Squat",
+            "quote": "Put your chin down slightly and look at a point on the floor 4 or 5 feet in front of you."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Gaze direction cannot be measured reliably from a side-view video at typical resolution.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_placement",
+        "criterion": "Bar in the lowest secure position on the back, just below the spine of the scapula.",
+        "sources": [
+          {
+            "refPage": 13,
+            "pdfPage": 16,
+            "section": "Loaded Human Movement",
+            "quote": "right below the spine of the scapula"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "The bar's position relative to the shoulder blade is not visible from the side.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "grip",
+        "criterion": "Grip width and wrist alignment on the bar.",
+        "sources": [
+          {
+            "refPage": 28,
+            "pdfPage": 31,
+            "section": "Figure 2-17",
+            "quote": "A comparison of wide and narrow grips"
+          },
+          {
+            "refPage": 29,
+            "pdfPage": 32,
+            "section": "Figure 2-18",
+            "quote": "Wrist alignment on the bar"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Grip width and wrist angle need a rear or close-up view.",
+        "feedback": [],
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "case": "borderline depth within the noise",
+    "model": "claude-opus-5-5",
+    "rawAgreement": "9/9",
+    "corrections": [],
+    "seconds": 9.637,
+    "costUsd": 0.0277,
+    "summary": "One rep was analysed: the bar stayed over your midfoot, moved in a near-vertical line, and your hips drove up out of the bottom without the chest lifting first. Depth was too close to parallel to call from this video, so make sure your hips clearly drop below the top of the kneecap on every rep (page 33). Stance, knee tracking, gaze, bar placement and grip could not be assessed because they need a front, rear or close-up view.",
+    "findings": [
+      {
+        "rep": 1,
+        "ruleId": "depth",
+        "criterion": "At the bottom of each rep, the hips drop below the level of the top of the kneecaps (below parallel).",
+        "sources": [
+          {
+            "refPage": 15,
+            "pdfPage": 18,
+            "section": "Squat Depth – Safety and Importance",
+            "quote": "Correctly is deep, with hips dropping below level with the top of the patellas"
+          },
+          {
+            "refPage": 2,
+            "pdfPage": 5,
+            "section": "Figure 2-1",
+            "quote": "The B side of the plane formed by these two points must drop below parallel with the ground."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.01,
+        "measurementName": "depth_margin",
+        "explanation": "Your hip was measured 0.01 thigh lengths below the knee at the bottom, which is inside this rep's landmark noise of 0.043, so the app cannot tell whether you broke parallel (refPage 15). The noise band is an app assumption, not a document requirement.",
+        "feedback": [
+          {
+            "text": "Commit to full depth: the hips must drop below the top of the kneecap on every rep.",
+            "refPage": 33,
+            "pdfPage": 36
+          }
+        ],
+        "uncertainty": "The pose model's hip and knee joint centres only approximate the hip crease and top of the kneecap, and the margin is smaller than the measurement noise."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_over_midfoot",
+        "criterion": "The bar stays vertically over the middle of the foot, especially at the bottom of the rep.",
+        "sources": [
+          {
+            "refPage": 8,
+            "pdfPage": 11,
+            "section": "Loaded Human Movement (Figure 2-5)",
+            "quote": "the midfoot is exactly halfway between either end of the sole of the shoe"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "“good technique” in barbell training is easily and understandably defined as the ability of the lifter to keep the bar vertically aligned with the balance point"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "Flopping forward allows the bar to drop forward of the midfoot."
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.05,
+        "measurementName": "bar_midfoot_offset",
+        "explanation": "At the bottom the bar was 5% of foot length forward of the midfoot, within the app's ±25% tolerance for 'over the midfoot' (an app assumption; the document asks for the bar directly over the midfoot, refPage 8).",
+        "feedback": [],
+        "uncertainty": "The plate sits nearer the camera than the feet, so perspective may shift the bar estimate slightly."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_path_vertical",
+        "criterion": "The bar moves in a straight vertical line through the rep.",
+        "sources": [
+          {
+            "refPage": 6,
+            "pdfPage": 9,
+            "section": "Loaded Human Movement",
+            "quote": "a straight vertical line is also the most efficient bar path"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "Keeping the 315-pound bar directly over the midfoot through the complete range of motion (ROM) constitutes the most efficient way the work should be done"
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.12,
+        "measurementName": "bar_horizontal_range",
+        "explanation": "The bar travelled 12% of foot length horizontally during the rep, within the app's 25% tolerance for a vertical path (an app assumption; the document asks for a straight vertical line, refPage 6).",
+        "feedback": [],
+        "uncertainty": "Plate-centre tracking and camera perspective may slightly affect the horizontal measurement."
+      },
+      {
+        "rep": 1,
+        "ruleId": "hip_drive",
+        "criterion": "The lifter drives the hips straight up out of the bottom, keeping the back angle, rather than lifting the chest first.",
+        "sources": [
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "The Empty Bar / Figure 2-22",
+            "quote": "driving your butt straight up, not forward, out of the bottom"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "The back angle during the drive up from the bottom is critical to the correct use of the hips."
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Hip drive: You will lift your chest instead of driving your hips up."
+          }
+        ],
+        "result": "meets",
+        "frame": 38,
+        "timeSec": 2.53,
+        "measuredValue": 3,
+        "measurementName": "back_angle_change_early_ascent",
+        "explanation": "Your back angle changed by only 3 degrees in the first quarter of the ascent, under the app's 10-degree limit for 'chest lifted first', so the hips led out of the bottom (refPage 32). The 10-degree limit is an app assumption.",
+        "feedback": [],
+        "uncertainty": "The back angle is estimated from the hip to the plate centre rather than the shoulder."
+      },
+      {
+        "rep": 1,
+        "ruleId": "stance",
+        "criterion": "Heels about shoulder-width apart with the toes pointed out about 30 degrees.",
+        "sources": [
+          {
+            "refPage": 19,
+            "pdfPage": 22,
+            "section": "Learning to Squat",
+            "quote": "the heels about shoulder width apart and the toes pointed out at about 30 degrees"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Stance width and toe angle need a front or overhead view.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "knees_out",
+        "criterion": "Knees shoved out so the thighs track parallel to the feet.",
+        "sources": [
+          {
+            "refPage": 33,
+            "pdfPage": 36,
+            "section": "The Empty Bar",
+            "quote": "your knees are tracking parallel to your feet"
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Knee position: You will fail to shove your knees out as you start down."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Knees moving outward is sideways motion; a side view cannot see it.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "eye_gaze",
+        "criterion": "Chin slightly down, eyes on a point on the floor about 4–5 feet ahead.",
+        "sources": [
+          {
+            "refPage": 24,
+            "pdfPage": 27,
+            "section": "Learning to Squat",
+            "quote": "Put your chin down slightly and look at a point on the floor 4 or 5 feet in front of you."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Gaze direction cannot be measured reliably from a side-view video at typical resolution.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_placement",
+        "criterion": "Bar in the lowest secure position on the back, just below the spine of the scapula.",
+        "sources": [
+          {
+            "refPage": 13,
+            "pdfPage": 16,
+            "section": "Loaded Human Movement",
+            "quote": "right below the spine of the scapula"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "The bar's position relative to the shoulder blade is not visible from the side.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "grip",
+        "criterion": "Grip width and wrist alignment on the bar.",
+        "sources": [
+          {
+            "refPage": 28,
+            "pdfPage": 31,
+            "section": "Figure 2-17",
+            "quote": "A comparison of wide and narrow grips"
+          },
+          {
+            "refPage": 29,
+            "pdfPage": 32,
+            "section": "Figure 2-18",
+            "quote": "Wrist alignment on the bar"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Grip width and wrist angle need a rear or close-up view.",
+        "feedback": [],
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "case": "rep not side-on: everything cannot be assessed",
+    "model": "claude-opus-5-5",
+    "rawAgreement": "9/9",
+    "corrections": [],
+    "seconds": 7.964,
+    "costUsd": 0.0231,
+    "summary": "One rep was analysed, but the camera was not side-on, so depth, bar position, bar path and hip drive could not be judged reliably. Stance, knee tracking, gaze, bar placement and grip also cannot be judged from a side view; stance, for example, needs a front view. Re-film with the camera level and directly side-on to get a full assessment.",
+    "findings": [
+      {
+        "rep": 1,
+        "ruleId": "depth",
+        "criterion": "At the bottom of each rep, the hips drop below the level of the top of the kneecaps (below parallel).",
+        "sources": [
+          {
+            "refPage": 15,
+            "pdfPage": 18,
+            "section": "Squat Depth – Safety and Importance",
+            "quote": "Correctly is deep, with hips dropping below level with the top of the patellas"
+          },
+          {
+            "refPage": 2,
+            "pdfPage": 5,
+            "section": "Figure 2-1",
+            "quote": "The B side of the plane formed by these two points must drop below parallel with the ground."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.15,
+        "measurementName": "depth_margin",
+        "explanation": "This rep was flagged because the camera is not side-on, which distorts depth measurements, so hip depth relative to the top of the kneecap (refPage 15) cannot be judged reliably.",
+        "feedback": [],
+        "uncertainty": "Camera angle is not side-on for this rep."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_over_midfoot",
+        "criterion": "The bar stays vertically over the middle of the foot, especially at the bottom of the rep.",
+        "sources": [
+          {
+            "refPage": 8,
+            "pdfPage": 11,
+            "section": "Loaded Human Movement (Figure 2-5)",
+            "quote": "the midfoot is exactly halfway between either end of the sole of the shoe"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "“good technique” in barbell training is easily and understandably defined as the ability of the lifter to keep the bar vertically aligned with the balance point"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "Flopping forward allows the bar to drop forward of the midfoot."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.05,
+        "measurementName": "bar_midfoot_offset",
+        "explanation": "The camera is not side-on for this rep, so the bar's horizontal position relative to the midfoot (refPage 8, 11) would be distorted and cannot be judged.",
+        "feedback": [],
+        "uncertainty": "Camera angle is not side-on for this rep."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_path_vertical",
+        "criterion": "The bar moves in a straight vertical line through the rep.",
+        "sources": [
+          {
+            "refPage": 6,
+            "pdfPage": 9,
+            "section": "Loaded Human Movement",
+            "quote": "a straight vertical line is also the most efficient bar path"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "Keeping the 315-pound bar directly over the midfoot through the complete range of motion (ROM) constitutes the most efficient way the work should be done"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.12,
+        "measurementName": "bar_horizontal_range",
+        "explanation": "The camera is not side-on for this rep, so the bar's horizontal travel (refPage 6) would be distorted and cannot be judged.",
+        "feedback": [],
+        "uncertainty": "Camera angle is not side-on for this rep."
+      },
+      {
+        "rep": 1,
+        "ruleId": "hip_drive",
+        "criterion": "The lifter drives the hips straight up out of the bottom, keeping the back angle, rather than lifting the chest first.",
+        "sources": [
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "The Empty Bar / Figure 2-22",
+            "quote": "driving your butt straight up, not forward, out of the bottom"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "The back angle during the drive up from the bottom is critical to the correct use of the hips."
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Hip drive: You will lift your chest instead of driving your hips up."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 38,
+        "timeSec": 2.53,
+        "measuredValue": 3,
+        "measurementName": "back_angle_change_early_ascent",
+        "explanation": "The camera is not side-on for this rep, so the back angle used to judge hip drive out of the bottom (refPage 32) would be distorted and cannot be judged.",
+        "feedback": [],
+        "uncertainty": "Camera angle is not side-on for this rep."
+      },
+      {
+        "rep": 1,
+        "ruleId": "stance",
+        "criterion": "Heels about shoulder-width apart with the toes pointed out about 30 degrees.",
+        "sources": [
+          {
+            "refPage": 19,
+            "pdfPage": 22,
+            "section": "Learning to Squat",
+            "quote": "the heels about shoulder width apart and the toes pointed out at about 30 degrees"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Stance width and toe angle need a front or overhead view.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "knees_out",
+        "criterion": "Knees shoved out so the thighs track parallel to the feet.",
+        "sources": [
+          {
+            "refPage": 33,
+            "pdfPage": 36,
+            "section": "The Empty Bar",
+            "quote": "your knees are tracking parallel to your feet"
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Knee position: You will fail to shove your knees out as you start down."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Knees moving outward is sideways motion; a side view cannot see it.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "eye_gaze",
+        "criterion": "Chin slightly down, eyes on a point on the floor about 4–5 feet ahead.",
+        "sources": [
+          {
+            "refPage": 24,
+            "pdfPage": 27,
+            "section": "Learning to Squat",
+            "quote": "Put your chin down slightly and look at a point on the floor 4 or 5 feet in front of you."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Gaze direction cannot be measured reliably from a side-view video at typical resolution.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_placement",
+        "criterion": "Bar in the lowest secure position on the back, just below the spine of the scapula.",
+        "sources": [
+          {
+            "refPage": 13,
+            "pdfPage": 16,
+            "section": "Loaded Human Movement",
+            "quote": "right below the spine of the scapula"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "The bar's position relative to the shoulder blade is not visible from the side.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "grip",
+        "criterion": "Grip width and wrist alignment on the bar.",
+        "sources": [
+          {
+            "refPage": 28,
+            "pdfPage": 31,
+            "section": "Figure 2-17",
+            "quote": "A comparison of wide and narrow grips"
+          },
+          {
+            "refPage": 29,
+            "pdfPage": 32,
+            "section": "Figure 2-18",
+            "quote": "Wrist alignment on the bar"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Grip width and wrist angle need a rear or close-up view.",
+        "feedback": [],
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "case": "bar far forward of the midfoot, drifting",
+    "model": "claude-opus-5-5",
+    "rawAgreement": "9/9",
+    "corrections": [],
+    "seconds": 10.132,
+    "costUsd": 0.0292,
+    "summary": "One rep was analysed: you reached good depth below parallel and drove your hips up out of the bottom without lifting your chest first. The main thing to fix is the bar position, which sat well forward of your midfoot and drifted forward and back; keep it balanced over the middle of your foot all the way down and up (p. 32). Stance, knee tracking, gaze, bar placement and grip could not be checked because they need a front, rear or close-up view rather than a side view.",
+    "findings": [
+      {
+        "rep": 1,
+        "ruleId": "depth",
+        "criterion": "At the bottom of each rep, the hips drop below the level of the top of the kneecaps (below parallel).",
+        "sources": [
+          {
+            "refPage": 15,
+            "pdfPage": 18,
+            "section": "Squat Depth – Safety and Importance",
+            "quote": "Correctly is deep, with hips dropping below level with the top of the patellas"
+          },
+          {
+            "refPage": 2,
+            "pdfPage": 5,
+            "section": "Figure 2-1",
+            "quote": "The B side of the plane formed by these two points must drop below parallel with the ground."
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.15,
+        "measurementName": "depth_margin",
+        "explanation": "At the bottom, your hip was 0.15 thigh-lengths below your knee, which clears the measured landmark noise of 0.043, so the squat reached below parallel. The noise margin is an app assumption; the document only requires the hip crease below the top of the kneecap (p. 15).",
+        "feedback": [],
+        "uncertainty": "The pose model uses hip and knee joint centres as stand-ins for the hip crease and top of the kneecap."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_over_midfoot",
+        "criterion": "The bar stays vertically over the middle of the foot, especially at the bottom of the rep.",
+        "sources": [
+          {
+            "refPage": 8,
+            "pdfPage": 11,
+            "section": "Loaded Human Movement (Figure 2-5)",
+            "quote": "the midfoot is exactly halfway between either end of the sole of the shoe"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "“good technique” in barbell training is easily and understandably defined as the ability of the lifter to keep the bar vertically aligned with the balance point"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "Flopping forward allows the bar to drop forward of the midfoot."
+          }
+        ],
+        "result": "does_not_meet",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.6,
+        "measurementName": "bar_midfoot_offset",
+        "explanation": "At the bottom, the bar was 60% of a foot length forward of your midfoot, beyond the app's ±25% tolerance (an app assumption, not a document number). The document notes that at light weights the bar may sit forward of the midfoot in a stable position (p. 8), and the load is unknown.",
+        "feedback": [
+          {
+            "text": "Keep the bar balanced over the middle of the foot all the way down and up; your weight should stay over the middle of the feet.",
+            "refPage": 32,
+            "pdfPage": 35
+          }
+        ],
+        "uncertainty": "The plate is nearer the camera than the feet, so perspective may shift the measured offset slightly, and the load is unknown."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_path_vertical",
+        "criterion": "The bar moves in a straight vertical line through the rep.",
+        "sources": [
+          {
+            "refPage": 6,
+            "pdfPage": 9,
+            "section": "Loaded Human Movement",
+            "quote": "a straight vertical line is also the most efficient bar path"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "Keeping the 315-pound bar directly over the midfoot through the complete range of motion (ROM) constitutes the most efficient way the work should be done"
+          }
+        ],
+        "result": "does_not_meet",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.55,
+        "measurementName": "bar_horizontal_range",
+        "explanation": "The bar travelled 55% of a foot length horizontally during the rep, more than the app's 25% tolerance for a vertical path (an app assumption; the document asks for a straight vertical line, p. 6).",
+        "feedback": [
+          {
+            "text": "Any forward or backward drift of the bar is wasted effort; keep it moving straight up and down over the midfoot.",
+            "refPage": 6,
+            "pdfPage": 9
+          }
+        ],
+        "uncertainty": "Plate-centre tracking and camera perspective can slightly distort horizontal bar position."
+      },
+      {
+        "rep": 1,
+        "ruleId": "hip_drive",
+        "criterion": "The lifter drives the hips straight up out of the bottom, keeping the back angle, rather than lifting the chest first.",
+        "sources": [
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "The Empty Bar / Figure 2-22",
+            "quote": "driving your butt straight up, not forward, out of the bottom"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "The back angle during the drive up from the bottom is critical to the correct use of the hips."
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Hip drive: You will lift your chest instead of driving your hips up."
+          }
+        ],
+        "result": "meets",
+        "frame": 38,
+        "timeSec": 2.53,
+        "measuredValue": 3,
+        "measurementName": "back_angle_change_early_ascent",
+        "explanation": "Your back angle rose by only 3 degrees in the first quarter of the ascent, within the app's 10-degree limit (an app assumption), so your hips led out of the bottom rather than your chest (p. 32).",
+        "feedback": [],
+        "uncertainty": "The back angle is estimated from the hip to the plate centre rather than the shoulder."
+      },
+      {
+        "rep": 1,
+        "ruleId": "stance",
+        "criterion": "Heels about shoulder-width apart with the toes pointed out about 30 degrees.",
+        "sources": [
+          {
+            "refPage": 19,
+            "pdfPage": 22,
+            "section": "Learning to Squat",
+            "quote": "the heels about shoulder width apart and the toes pointed out at about 30 degrees"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Stance width and toe angle need a front or overhead view.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "knees_out",
+        "criterion": "Knees shoved out so the thighs track parallel to the feet.",
+        "sources": [
+          {
+            "refPage": 33,
+            "pdfPage": 36,
+            "section": "The Empty Bar",
+            "quote": "your knees are tracking parallel to your feet"
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Knee position: You will fail to shove your knees out as you start down."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Knees moving outward is sideways motion; a side view cannot see it.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "eye_gaze",
+        "criterion": "Chin slightly down, eyes on a point on the floor about 4–5 feet ahead.",
+        "sources": [
+          {
+            "refPage": 24,
+            "pdfPage": 27,
+            "section": "Learning to Squat",
+            "quote": "Put your chin down slightly and look at a point on the floor 4 or 5 feet in front of you."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Gaze direction cannot be measured reliably from a side-view video at typical resolution.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_placement",
+        "criterion": "Bar in the lowest secure position on the back, just below the spine of the scapula.",
+        "sources": [
+          {
+            "refPage": 13,
+            "pdfPage": 16,
+            "section": "Loaded Human Movement",
+            "quote": "right below the spine of the scapula"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "The bar's position relative to the shoulder blade is not visible from the side.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "grip",
+        "criterion": "Grip width and wrist alignment on the bar.",
+        "sources": [
+          {
+            "refPage": 28,
+            "pdfPage": 31,
+            "section": "Figure 2-17",
+            "quote": "A comparison of wide and narrow grips"
+          },
+          {
+            "refPage": 29,
+            "pdfPage": 32,
+            "section": "Figure 2-18",
+            "quote": "Wrist alignment on the bar"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Grip width and wrist angle need a rear or close-up view.",
+        "feedback": [],
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "case": "chest lifts first out of the bottom",
+    "model": "claude-opus-5-5",
+    "rawAgreement": "9/9",
+    "corrections": [],
+    "seconds": 10.168,
+    "costUsd": 0.0289,
+    "summary": "One rep was analysed: you reached good depth below parallel, and the bar stayed over your midfoot on a near-vertical path. The main thing to fix is hip drive: your chest rose first out of the bottom, so focus on driving your hips straight up (p.23, p.35). Stance, knee tracking, gaze, bar placement and grip could not be checked from a side view and need front, rear or close-up footage.",
+    "findings": [
+      {
+        "rep": 1,
+        "ruleId": "depth",
+        "criterion": "At the bottom of each rep, the hips drop below the level of the top of the kneecaps (below parallel).",
+        "sources": [
+          {
+            "refPage": 15,
+            "pdfPage": 18,
+            "section": "Squat Depth – Safety and Importance",
+            "quote": "Correctly is deep, with hips dropping below level with the top of the patellas"
+          },
+          {
+            "refPage": 2,
+            "pdfPage": 5,
+            "section": "Figure 2-1",
+            "quote": "The B side of the plane formed by these two points must drop below parallel with the ground."
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.15,
+        "measurementName": "depth_margin",
+        "explanation": "Your hip was 15% of thigh length below your knee at the bottom, well beyond the measurement noise of 4.3%, so the squat was below parallel. The noise band is an app assumption; the document only requires the hip crease below the top of the kneecap (p.15).",
+        "feedback": [],
+        "uncertainty": "The pose model measures hip and knee joint centres, not the hip crease and top of the kneecap, so depth is an estimate."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_over_midfoot",
+        "criterion": "The bar stays vertically over the middle of the foot, especially at the bottom of the rep.",
+        "sources": [
+          {
+            "refPage": 8,
+            "pdfPage": 11,
+            "section": "Loaded Human Movement (Figure 2-5)",
+            "quote": "the midfoot is exactly halfway between either end of the sole of the shoe"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "“good technique” in barbell training is easily and understandably defined as the ability of the lifter to keep the bar vertically aligned with the balance point"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "Flopping forward allows the bar to drop forward of the midfoot."
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.05,
+        "measurementName": "bar_midfoot_offset",
+        "explanation": "At the bottom the bar was 5% of foot length forward of the midfoot, inside the app's ±25% tolerance, so it was over the middle of the foot (p.8, p.11). The 25% tolerance is an app assumption, not a document number.",
+        "feedback": [],
+        "uncertainty": "The bar is tracked from the plate centre, which sits nearer the camera than the feet, so perspective may shift it slightly."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_path_vertical",
+        "criterion": "The bar moves in a straight vertical line through the rep.",
+        "sources": [
+          {
+            "refPage": 6,
+            "pdfPage": 9,
+            "section": "Loaded Human Movement",
+            "quote": "a straight vertical line is also the most efficient bar path"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "Keeping the 315-pound bar directly over the midfoot through the complete range of motion (ROM) constitutes the most efficient way the work should be done"
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.12,
+        "measurementName": "bar_horizontal_range",
+        "explanation": "The bar's total horizontal travel during the rep was 12% of foot length, within the app's 25% tolerance, so the path was essentially vertical (p.6). The 25% tolerance is an app assumption.",
+        "feedback": [],
+        "uncertainty": "Plate tracking and camera perspective may add small errors to horizontal bar position."
+      },
+      {
+        "rep": 1,
+        "ruleId": "hip_drive",
+        "criterion": "The lifter drives the hips straight up out of the bottom, keeping the back angle, rather than lifting the chest first.",
+        "sources": [
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "The Empty Bar / Figure 2-22",
+            "quote": "driving your butt straight up, not forward, out of the bottom"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "The back angle during the drive up from the bottom is critical to the correct use of the hips."
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Hip drive: You will lift your chest instead of driving your hips up."
+          }
+        ],
+        "result": "does_not_meet",
+        "frame": 38,
+        "timeSec": 2.53,
+        "measuredValue": 18,
+        "measurementName": "back_angle_change_early_ascent",
+        "explanation": "Your back angle went from 57 to 75 degrees in the first quarter of the ascent, an increase of 18 degrees, more than the app's 10-degree limit, which suggests the chest lifted before the hips drove up (p.32, p.35). The 10-degree limit is an app assumption.",
+        "feedback": [
+          {
+            "text": "Think about driving your hips straight up out of the bottom instead of lifting your chest, and keep looking down at a spot on the floor.",
+            "refPage": 23,
+            "pdfPage": 26
+          },
+          {
+            "text": "Lifting the chest kills your power out of the bottom by making your back angle too vertical.",
+            "refPage": 35,
+            "pdfPage": 38
+          }
+        ],
+        "uncertainty": "The back angle is estimated from the hip to the plate centre rather than the shoulder, so it is an approximation."
+      },
+      {
+        "rep": 1,
+        "ruleId": "stance",
+        "criterion": "Heels about shoulder-width apart with the toes pointed out about 30 degrees.",
+        "sources": [
+          {
+            "refPage": 19,
+            "pdfPage": 22,
+            "section": "Learning to Squat",
+            "quote": "the heels about shoulder width apart and the toes pointed out at about 30 degrees"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Stance width and toe angle need a front or overhead view.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "knees_out",
+        "criterion": "Knees shoved out so the thighs track parallel to the feet.",
+        "sources": [
+          {
+            "refPage": 33,
+            "pdfPage": 36,
+            "section": "The Empty Bar",
+            "quote": "your knees are tracking parallel to your feet"
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Knee position: You will fail to shove your knees out as you start down."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Knees moving outward is sideways motion; a side view cannot see it.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "eye_gaze",
+        "criterion": "Chin slightly down, eyes on a point on the floor about 4–5 feet ahead.",
+        "sources": [
+          {
+            "refPage": 24,
+            "pdfPage": 27,
+            "section": "Learning to Squat",
+            "quote": "Put your chin down slightly and look at a point on the floor 4 or 5 feet in front of you."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Gaze direction cannot be measured reliably from a side-view video at typical resolution.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_placement",
+        "criterion": "Bar in the lowest secure position on the back, just below the spine of the scapula.",
+        "sources": [
+          {
+            "refPage": 13,
+            "pdfPage": 16,
+            "section": "Loaded Human Movement",
+            "quote": "right below the spine of the scapula"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "The bar's position relative to the shoulder blade is not visible from the side.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "grip",
+        "criterion": "Grip width and wrist alignment on the bar.",
+        "sources": [
+          {
+            "refPage": 28,
+            "pdfPage": 31,
+            "section": "Figure 2-17",
+            "quote": "A comparison of wide and narrow grips"
+          },
+          {
+            "refPage": 29,
+            "pdfPage": 32,
+            "section": "Figure 2-18",
+            "quote": "Wrist alignment on the bar"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Grip width and wrist angle need a rear or close-up view.",
+        "feedback": [],
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "case": "bar not marked: bar rules cannot be assessed, depth still can",
+    "model": "claude-opus-5-5",
+    "rawAgreement": "9/9",
+    "corrections": [],
+    "seconds": 9.994,
+    "costUsd": 0.0231,
+    "summary": "One rep was analysed, and it reached good depth, with your hips clearly below your knees at the bottom (page 15). Bar position, bar path and hip drive could not be checked because the weight plate was not marked; mark it next time to get those results. Stance, knee tracking, gaze, bar placement and grip need a front, rear or close-up view and cannot be judged from the side.",
+    "findings": [
+      {
+        "rep": 1,
+        "ruleId": "depth",
+        "criterion": "At the bottom of each rep, the hips drop below the level of the top of the kneecaps (below parallel).",
+        "sources": [
+          {
+            "refPage": 15,
+            "pdfPage": 18,
+            "section": "Squat Depth – Safety and Importance",
+            "quote": "Correctly is deep, with hips dropping below level with the top of the patellas"
+          },
+          {
+            "refPage": 2,
+            "pdfPage": 5,
+            "section": "Figure 2-1",
+            "quote": "The B side of the plane formed by these two points must drop below parallel with the ground."
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.15,
+        "measurementName": "depth_margin",
+        "explanation": "At the bottom, the hip was 0.15 thigh-lengths below the knee. That is more than this rep's landmark noise of 0.043, so the rep was below parallel (refPage 15). The pose model measures joint centres as stand-ins for the hip crease and kneecap top. Using the noise band as the margin is an app assumption.",
+        "feedback": [],
+        "uncertainty": "Hip and knee joint centres are estimates standing in for the hip crease and top of the patella."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_over_midfoot",
+        "criterion": "The bar stays vertically over the middle of the foot, especially at the bottom of the rep.",
+        "sources": [
+          {
+            "refPage": 8,
+            "pdfPage": 11,
+            "section": "Loaded Human Movement (Figure 2-5)",
+            "quote": "the midfoot is exactly halfway between either end of the sole of the shoe"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "“good technique” in barbell training is easily and understandably defined as the ability of the lifter to keep the bar vertically aligned with the balance point"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "Flopping forward allows the bar to drop forward of the midfoot."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": "bar_midfoot_offset",
+        "explanation": "The bar was not marked, so its position over the midfoot could not be measured (refPage 8, 11).",
+        "feedback": [],
+        "uncertainty": "No bar data available."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_path_vertical",
+        "criterion": "The bar moves in a straight vertical line through the rep.",
+        "sources": [
+          {
+            "refPage": 6,
+            "pdfPage": 9,
+            "section": "Loaded Human Movement",
+            "quote": "a straight vertical line is also the most efficient bar path"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "Keeping the 315-pound bar directly over the midfoot through the complete range of motion (ROM) constitutes the most efficient way the work should be done"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": "bar_horizontal_range",
+        "explanation": "The bar was not marked, so its horizontal travel during the rep could not be measured (refPage 6).",
+        "feedback": [],
+        "uncertainty": "No bar data available."
+      },
+      {
+        "rep": 1,
+        "ruleId": "hip_drive",
+        "criterion": "The lifter drives the hips straight up out of the bottom, keeping the back angle, rather than lifting the chest first.",
+        "sources": [
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "The Empty Bar / Figure 2-22",
+            "quote": "driving your butt straight up, not forward, out of the bottom"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "The back angle during the drive up from the bottom is critical to the correct use of the hips."
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Hip drive: You will lift your chest instead of driving your hips up."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": "back_angle_change_early_ascent",
+        "explanation": "The back angle is estimated from the hip to the plate centre. The bar was not marked, so the change in back angle out of the bottom could not be measured (refPage 32).",
+        "feedback": [],
+        "uncertainty": "No bar data available."
+      },
+      {
+        "rep": 1,
+        "ruleId": "stance",
+        "criterion": "Heels about shoulder-width apart with the toes pointed out about 30 degrees.",
+        "sources": [
+          {
+            "refPage": 19,
+            "pdfPage": 22,
+            "section": "Learning to Squat",
+            "quote": "the heels about shoulder width apart and the toes pointed out at about 30 degrees"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Stance width and toe angle need a front or overhead view.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "knees_out",
+        "criterion": "Knees shoved out so the thighs track parallel to the feet.",
+        "sources": [
+          {
+            "refPage": 33,
+            "pdfPage": 36,
+            "section": "The Empty Bar",
+            "quote": "your knees are tracking parallel to your feet"
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Knee position: You will fail to shove your knees out as you start down."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Knees moving outward is sideways motion; a side view cannot see it.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "eye_gaze",
+        "criterion": "Chin slightly down, eyes on a point on the floor about 4–5 feet ahead.",
+        "sources": [
+          {
+            "refPage": 24,
+            "pdfPage": 27,
+            "section": "Learning to Squat",
+            "quote": "Put your chin down slightly and look at a point on the floor 4 or 5 feet in front of you."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Gaze direction cannot be measured reliably from a side-view video at typical resolution.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_placement",
+        "criterion": "Bar in the lowest secure position on the back, just below the spine of the scapula.",
+        "sources": [
+          {
+            "refPage": 13,
+            "pdfPage": 16,
+            "section": "Loaded Human Movement",
+            "quote": "right below the spine of the scapula"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "The bar's position relative to the shoulder blade is not visible from the side.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "grip",
+        "criterion": "Grip width and wrist alignment on the bar.",
+        "sources": [
+          {
+            "refPage": 28,
+            "pdfPage": 31,
+            "section": "Figure 2-17",
+            "quote": "A comparison of wide and narrow grips"
+          },
+          {
+            "refPage": 29,
+            "pdfPage": 32,
+            "section": "Figure 2-18",
+            "quote": "Wrist alignment on the bar"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Grip width and wrist angle need a rear or close-up view.",
+        "feedback": [],
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "case": "rule edit: 'hips level with the knee is enough' flips the borderline rep to meets",
+    "model": "claude-opus-5-5",
+    "rawAgreement": "9/9",
+    "corrections": [],
+    "seconds": 13.789,
+    "costUsd": 0.063,
+    "summary": "One rep was analysed: the bar stayed over your midfoot, moved in a near-vertical line, and you drove your hips up out of the bottom without lifting your chest first. Depth only just passed, inside the measurement noise, so the main thing to work on is committing to full depth with your hips clearly below the top of your kneecaps (page 33). Stance, knee tracking, gaze, bar placement and grip could not be assessed because they need a front, rear or close-up view.",
+    "findings": [
+      {
+        "rep": 1,
+        "ruleId": "depth",
+        "criterion": "At the bottom of each rep, the hips drop below the level of the top of the kneecaps (below parallel).",
+        "sources": [
+          {
+            "refPage": 15,
+            "pdfPage": 18,
+            "section": "Squat Depth – Safety and Importance",
+            "quote": "Correctly is deep, with hips dropping below level with the top of the patellas"
+          },
+          {
+            "refPage": 2,
+            "pdfPage": 5,
+            "section": "Figure 2-1",
+            "quote": "The B side of the plane formed by these two points must drop below parallel with the ground."
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.01,
+        "measurementName": "depth_margin",
+        "explanation": "At the bottom, your hip was measured 0.01 thigh lengths below your knee. That is inside the measurement noise of 0.043, and the app's check counts a value within that noise as meeting depth (refPage 15). The noise band is an app assumption, not a number from the document.",
+        "feedback": [
+          {
+            "text": "Commit to full depth: the hips must drop below the top of the kneecap on every rep.",
+            "refPage": 33,
+            "pdfPage": 36
+          }
+        ],
+        "uncertainty": "The margin is smaller than the landmark noise, and the hip and knee joint centres only stand in for the hip crease and the top of the kneecap, so this is a borderline pass."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_over_midfoot",
+        "criterion": "The bar stays vertically over the middle of the foot, especially at the bottom of the rep.",
+        "sources": [
+          {
+            "refPage": 8,
+            "pdfPage": 11,
+            "section": "Loaded Human Movement (Figure 2-5)",
+            "quote": "the midfoot is exactly halfway between either end of the sole of the shoe"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "“good technique” in barbell training is easily and understandably defined as the ability of the lifter to keep the bar vertically aligned with the balance point"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "Flopping forward allows the bar to drop forward of the midfoot."
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.05,
+        "measurementName": "bar_midfoot_offset",
+        "explanation": "At the bottom, the bar was 5% of foot length forward of midfoot. That is within the app's ±25% tolerance for being over the midfoot (refPage 8, 11). The tolerance is an app assumption, not a document number.",
+        "feedback": [],
+        "uncertainty": "The plate is nearer the camera than the feet, so perspective may shift the bar position slightly; load is unknown."
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_path_vertical",
+        "criterion": "The bar moves in a straight vertical line through the rep.",
+        "sources": [
+          {
+            "refPage": 6,
+            "pdfPage": 9,
+            "section": "Loaded Human Movement",
+            "quote": "a straight vertical line is also the most efficient bar path"
+          },
+          {
+            "refPage": 11,
+            "pdfPage": 14,
+            "section": "Loaded Human Movement",
+            "quote": "Keeping the 315-pound bar directly over the midfoot through the complete range of motion (ROM) constitutes the most efficient way the work should be done"
+          }
+        ],
+        "result": "meets",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": 0.12,
+        "measurementName": "bar_horizontal_range",
+        "explanation": "The bar travelled 12% of foot length horizontally during the rep. That is within the app's 25% tolerance for a vertical path (refPage 6). The tolerance is an app assumption.",
+        "feedback": [],
+        "uncertainty": "The plate centre is tracked as the bar's end, and perspective can shift it slightly."
+      },
+      {
+        "rep": 1,
+        "ruleId": "hip_drive",
+        "criterion": "The lifter drives the hips straight up out of the bottom, keeping the back angle, rather than lifting the chest first.",
+        "sources": [
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "The Empty Bar / Figure 2-22",
+            "quote": "driving your butt straight up, not forward, out of the bottom"
+          },
+          {
+            "refPage": 32,
+            "pdfPage": 35,
+            "section": "Figure 2-22",
+            "quote": "The back angle during the drive up from the bottom is critical to the correct use of the hips."
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Hip drive: You will lift your chest instead of driving your hips up."
+          }
+        ],
+        "result": "meets",
+        "frame": 38,
+        "timeSec": 2.53,
+        "measuredValue": 3,
+        "measurementName": "back_angle_change_early_ascent",
+        "explanation": "Your back angle went from 57 to 60 degrees in the first quarter of the ascent, a change of 3 degrees. That is within the app's 10-degree limit for 'chest lifted first' (refPage 32, 35). The 10-degree limit is an app assumption.",
+        "feedback": [],
+        "uncertainty": "The back angle is estimated from the hip to the plate centre, not the shoulder."
+      },
+      {
+        "rep": 1,
+        "ruleId": "stance",
+        "criterion": "Heels about shoulder-width apart with the toes pointed out about 30 degrees.",
+        "sources": [
+          {
+            "refPage": 19,
+            "pdfPage": 22,
+            "section": "Learning to Squat",
+            "quote": "the heels about shoulder width apart and the toes pointed out at about 30 degrees"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Stance width and toe angle need a front or overhead view.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "knees_out",
+        "criterion": "Knees shoved out so the thighs track parallel to the feet.",
+        "sources": [
+          {
+            "refPage": 33,
+            "pdfPage": 36,
+            "section": "The Empty Bar",
+            "quote": "your knees are tracking parallel to your feet"
+          },
+          {
+            "refPage": 35,
+            "pdfPage": 38,
+            "section": "The Important Things You're Going to Do Wrong",
+            "quote": "Knee position: You will fail to shove your knees out as you start down."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Knees moving outward is sideways motion; a side view cannot see it.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "eye_gaze",
+        "criterion": "Chin slightly down, eyes on a point on the floor about 4–5 feet ahead.",
+        "sources": [
+          {
+            "refPage": 24,
+            "pdfPage": 27,
+            "section": "Learning to Squat",
+            "quote": "Put your chin down slightly and look at a point on the floor 4 or 5 feet in front of you."
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Gaze direction cannot be measured reliably from a side-view video at typical resolution.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "bar_placement",
+        "criterion": "Bar in the lowest secure position on the back, just below the spine of the scapula.",
+        "sources": [
+          {
+            "refPage": 13,
+            "pdfPage": 16,
+            "section": "Loaded Human Movement",
+            "quote": "right below the spine of the scapula"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "The bar's position relative to the shoulder blade is not visible from the side.",
+        "feedback": [],
+        "uncertainty": ""
+      },
+      {
+        "rep": 1,
+        "ruleId": "grip",
+        "criterion": "Grip width and wrist alignment on the bar.",
+        "sources": [
+          {
+            "refPage": 28,
+            "pdfPage": 31,
+            "section": "Figure 2-17",
+            "quote": "A comparison of wide and narrow grips"
+          },
+          {
+            "refPage": 29,
+            "pdfPage": 32,
+            "section": "Figure 2-18",
+            "quote": "Wrist alignment on the bar"
+          }
+        ],
+        "result": "cannot_assess",
+        "frame": 32,
+        "timeSec": 2.13,
+        "measuredValue": null,
+        "measurementName": null,
+        "explanation": "Grip width and wrist angle need a rear or close-up view.",
+        "feedback": [],
+        "uncertainty": ""
+      }
+    ]
+  }
+]

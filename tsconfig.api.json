@@ -16,5 +16,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["api", "src/assess", "evals"]
+  "include": ["api", "src/assess", "evals"],
+  "exclude": ["evals/agent-session"]
 }

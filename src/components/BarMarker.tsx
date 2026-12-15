@@ -10,6 +10,8 @@ interface Props {
   suggestion: { centre: Px; radius: number };
   /** Plate radius range the slider allows, in video pixels. */
   radiusRange: [number, number];
+  /** True when the suggestion came from finding a plate rim, false when it is only the shoulder guess. */
+  found: boolean;
   onConfirm: (centre: Px, radius: number) => void;
   onSkip: () => void;
 }
@@ -18,7 +20,7 @@ interface Props {
  * Manual step: the user marks the plate (the end of the bar) on one frame.
  * Automatic plate detection was out of scope for the time box; this step is disclosed in the build note.
  */
-export function BarMarker({ videoUrl, timeSec, videoWidth, videoHeight, suggestion, radiusRange, onConfirm, onSkip }: Props) {
+export function BarMarker({ videoUrl, timeSec, videoWidth, videoHeight, suggestion, radiusRange, found, onConfirm, onSkip }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [frame, setFrame] = useState<HTMLCanvasElement | null>(null);
   const [centre, setCentre] = useState<Px>(suggestion.centre);
@@ -74,14 +76,23 @@ export function BarMarker({ videoUrl, timeSec, videoWidth, videoHeight, suggesti
   return (
     <section className="card marker">
       <div>
-        <h2>Mark the end of the bar</h2>
+        <p className="eyebrow">Step 2 of 3</p>
+        <h2>Show us the bar</h2>
         <p className="hint">
-          Click the centre of the round weight plate, then resize the yellow circle so it matches the
-          plate's edge. Use the middle of the disc, not the tip of the bar sticking out towards the
-          camera: the two can look several centimetres apart. We follow this plate through the video
-          to draw the bar path. If no plate is visible, skip this step: bar-based checks will then
-          show as "cannot assess".
+          <b>Why:</b> your body hides most of the bar, but the round plate on its end is easy to follow.
+          We track it through the video to check whether the bar stays over your mid-foot and moves straight up and down.
         </p>
+        <p className={`found ${found ? "yes" : "no"}`}>
+          {found
+            ? "We found what looks like the plate and placed the yellow circle on it. Check it sits on the plate; if not, click the plate's centre."
+            : "We couldn't find the plate automatically. Click its centre and size the circle before tracking."}
+        </p>
+        <ol className="hint marker-steps">
+          <li>Click the <b>middle of the round weight plate</b> nearest the camera (not the tip of the bar sticking out).</li>
+          <li>Drag the <b>plate size</b> slider until the yellow circle matches the plate's edge. Close is good enough; we snap to the rim.</li>
+          <li>Press <b>Track the bar</b>.</li>
+        </ol>
+        <p className="hint">No plate visible? Skip this step. Depth is still checked; bar over mid-foot, bar path and hips lead need the plate, so they will show as "Couldn't check".</p>
       </div>
       <div className="marker-frame" style={{ aspectRatio: `${videoWidth} / ${videoHeight}`, width: `min(100%, calc(60vh * ${videoWidth / videoHeight}))` }}>
         {frame ? <canvas ref={canvasRef} onClick={handleClick} /> : <p className="hint">Loading frame…</p>}
@@ -99,7 +110,7 @@ export function BarMarker({ videoUrl, timeSec, videoWidth, videoHeight, suggesti
       </label>
       <div className="actions">
         <button onClick={() => onConfirm(centre, radius)} disabled={!frame}>Track the bar</button>
-        <button className="secondary" onClick={onSkip}>Skip: no bar end visible</button>
+        <button className="secondary" onClick={onSkip}>Skip: no plate visible</button>
       </div>
     </section>
   );

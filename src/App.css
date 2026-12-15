@@ -62,28 +62,73 @@ button.small { padding: 0.35rem 0.75rem; font-size: 0.85rem; }
 .slider input { flex: 1; accent-color: #facc15; }
 .muted { color: var(--muted); }
 
-/* Assessment */
-.assessment { margin-top: 1.5rem; }
-.assessment.loading { color: var(--muted, #94a3b8); }
-.assessment .summary { font-size: 1.05rem; line-height: 1.5; }
-.assessment .writer { font-size: 0.85rem; color: var(--muted, #94a3b8); }
-.corrections { font-size: 0.85rem; margin: 0.5rem 0 1rem; }
-.corrections summary { cursor: pointer; }
-.rep-findings { margin-top: 1rem; }
-.finding { border-left: 4px solid #64748b; background: rgba(148, 163, 184, 0.08); padding: 0.6rem 0.8rem; margin: 0.5rem 0; border-radius: 4px; }
+/* Upload page */
+.how { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.35rem; }
+.scope { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.scope > div { border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; }
+.scope h2, .requirements h2 { font-size: 1rem; margin: 0 0 0.4rem; }
+.scope ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.25rem; }
+.scope p { margin: 0 0 0.4rem; font-size: 0.9rem; }
+.eyebrow { margin: 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.found { margin: 0.6rem 0 0; padding: 0.5rem 0.8rem; border-radius: 8px; font-size: 0.92rem; }
+.found.yes { background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.45); }
+.found.no { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.5); }
+.marker-steps { padding-left: 1.3rem; display: grid; gap: 0.25rem; }
+
+/* Results */
+.results-head h2 { margin: 0; font-size: 1.4rem; }
+.results-head p { margin: 0.2rem 0 0; word-break: break-all; }
+.assessment { display: grid; gap: 1.5rem; }
+.assessment.loading { color: var(--muted); }
+.assessment h2 { font-size: 1.15rem; margin: 0 0 0.6rem; }
+.hint { color: var(--muted); font-size: 0.88rem; margin: 0.4rem 0 0; }
+
+.main-fix { border: 1px solid var(--bad); background: rgba(248, 113, 113, 0.07); border-radius: 12px; padding: 1.1rem 1.25rem; }
+.main-fix.good { border-color: var(--good); background: rgba(74, 222, 128, 0.07); }
+.main-fix.none { border-color: var(--warn); background: rgba(245, 158, 11, 0.07); }
+.main-fix h2 { margin: 0.15rem 0 0.5rem; font-size: 1.35rem; color: var(--text-strong); }
+.main-fix p { margin: 0.35rem 0; line-height: 1.5; }
+.main-fix .cue { font-size: 1.08rem; color: var(--text-strong); }
+.main-fix .also { color: var(--muted); font-size: 0.9rem; }
+.main-fix .actions { margin-top: 0.6rem; }
+
+.scorecard { width: 100%; border-collapse: collapse; }
+.scorecard th, .scorecard td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.scorecard thead th { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+.scorecard tbody th { font-weight: 600; color: var(--text-strong); }
+.scorecard tbody th small { display: block; font-weight: 400; color: var(--muted); font-size: 0.8rem; margin-top: 0.1rem; }
+.cell { width: 100%; white-space: nowrap; font-size: 0.85rem; padding: 0.35rem 0.6rem; border-radius: 8px; border: 1px solid transparent; background: rgba(148, 163, 184, 0.15); color: var(--text-strong); cursor: pointer; }
+.cell.meets { background: rgba(74, 222, 128, 0.15); border-color: rgba(74, 222, 128, 0.5); }
+.cell.does_not_meet { background: rgba(248, 113, 113, 0.15); border-color: rgba(248, 113, 113, 0.6); }
+.cell.cannot_assess { background: rgba(148, 163, 184, 0.12); border-color: rgba(148, 163, 184, 0.35); color: var(--muted); }
+.cell:hover { filter: brightness(1.2); }
+
+.player-wrap { display: grid; gap: 0.6rem; }
+.details-list { display: grid; gap: 0.5rem; }
+.finding { border-left: 4px solid #64748b; background: rgba(148, 163, 184, 0.08); border-radius: 6px; padding: 0.55rem 0.8rem; }
 .finding.meets { border-left-color: #4ade80; }
 .finding.does_not_meet { border-left-color: #f87171; }
-.finding header { display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
-.finding p { margin: 0.35rem 0; }
-.verdict { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 0.1rem 0.45rem; border-radius: 3px; background: #475569; white-space: nowrap; }
+.finding summary { cursor: pointer; display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; }
+.finding dl { margin: 0.6rem 0 0.2rem; display: grid; gap: 0.55rem; }
+.finding dt { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.finding dd { margin: 0.1rem 0 0; line-height: 1.5; }
+.finding .quote { font-style: italic; }
+.finding .validator { font-style: italic; color: var(--muted); }
+.finding .feedback { margin: 0; padding-left: 1.2rem; }
+.page { color: var(--muted); font-size: 0.85rem; }
+.verdict { font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 4px; background: #475569; white-space: nowrap; }
 .verdict.meets { background: #166534; }
 .verdict.does_not_meet { background: #991b1b; }
-.finding .cite, .finding .uncertainty, .finding .validator { font-size: 0.82rem; color: var(--muted, #94a3b8); }
-.finding .validator { font-style: italic; }
-.finding .feedback { margin: 0.35rem 0; padding-left: 1.2rem; }
-.finding .page { color: var(--muted, #94a3b8); font-size: 0.82rem; }
 button.link { background: none; border: none; padding: 0; color: #93c5fd; text-decoration: underline; cursor: pointer; font: inherit; }
-.section-title { margin-top: 2rem; }
+
+.blind, .about, .raw { border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 1rem; }
+.blind summary, .about summary, .raw summary { cursor: pointer; font-weight: 600; color: var(--text-strong); }
+.blind ul, .about ul { padding-left: 1.2rem; display: grid; gap: 0.3rem; }
+.about p, .blind p { line-height: 1.5; }
+.raw[open] { display: grid; gap: 1rem; }
+.next-step { border-top: 1px solid var(--border); padding-top: 1.25rem; }
+.next-step h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+.next-step p { margin: 0 0 0.8rem; }
 
 /* Sample video suggestion on the upload screen */
 .sample { margin-top: 1rem; padding: 0.75rem 1rem; border: 1px dashed rgba(148, 163, 184, 0.4); border-radius: 6px; }

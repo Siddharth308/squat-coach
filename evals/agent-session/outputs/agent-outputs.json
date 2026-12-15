@@ -1,0 +1,105 @@
+{
+  "_about": "Findings written by Claude (Opus 5.5) in a Claude Code session on 2026-12-15, following skill/SKILL.md by hand from each case's user message (inputs/*.md) and skill/rules.json. No API call. Only the four side-view-assessable rules are written here; the five not_assessable rules are filled by build.ts with the rule's own `reason`, exactly as SKILL.md step 1 instructs.",
+  "case1": {
+    "summary": "One rep was analysed and it met all four checks a side view allows: depth, bar over the middle of the foot, a vertical bar path and hip drive. Keep doing what you are doing; the document's cue is to keep the bar balanced over the middle of the foot (p. 32). Stance, knees, gaze, bar placement and grip could not be checked because they need a front, rear or close-up view.",
+    "findings": [
+      { "rep": 1, "ruleId": "depth", "result": "meets", "explanation": "At the bottom your hip was below your knee by 15% of thigh length, more than the 4.3% measurement noise for this rep, so the rep was below parallel.", "feedback": [], "uncertainty": "The pose model gives the hip and knee joint centres, not the hip crease and the top of the kneecap the document uses." },
+      { "rep": 1, "ruleId": "bar_over_midfoot", "result": "meets", "explanation": "At the bottom the bar was 5% of your foot length in front of the midfoot, inside the app's 25% allowance, so it was over the middle of the foot.", "feedback": [], "uncertainty": "The 25% allowance is an app assumption, not a number from the document." },
+      { "rep": 1, "ruleId": "bar_path_vertical", "result": "meets", "explanation": "The bar moved sideways by 12% of your foot length during the rep, within the app's 25% allowance for a vertical path.", "feedback": [], "uncertainty": "The 25% allowance is an app assumption; the plate is nearer the camera than the feet, so perspective can shift it slightly." },
+      { "rep": 1, "ruleId": "hip_drive", "result": "meets", "explanation": "Out of the bottom your back angle rose by only 3 degrees, within the app's 10-degree limit, so your hips led rather than your chest.", "feedback": [], "uncertainty": "The back angle is estimated from the hip to the plate centre, and the 10-degree limit is an app assumption." }
+    ]
+  },
+  "case2": {
+    "summary": "One rep was analysed. The bar stayed over the middle of the foot, moved straight up and down, and your hips led out of the bottom. The main thing to fix is depth: your hips stayed above your knees, so commit to full depth on every rep (p. 33). Stance, knees, gaze, bar placement and grip need a different camera angle and were not checked.",
+    "findings": [
+      { "rep": 1, "ruleId": "depth", "result": "does_not_meet", "explanation": "At the bottom your hip was above your knee by 20% of thigh length, well beyond the 4.3% measurement noise, so the rep did not reach below parallel.", "feedback": [ { "text": "Commit to full depth: the hips must drop below the top of the kneecap on every rep.", "refPage": 33 }, { "text": "Stopping above parallel usually comes from not shoving the knees out, not looking down, or a stance that is too narrow or too wide.", "refPage": 35 } ], "uncertainty": "The hip and knee joint centres stand in for the hip crease and the top of the kneecap." },
+      { "rep": 1, "ruleId": "bar_over_midfoot", "result": "meets", "explanation": "At the bottom the bar was 5% of your foot length in front of the midfoot, inside the app's 25% allowance.", "feedback": [], "uncertainty": "The 25% allowance is an app assumption." },
+      { "rep": 1, "ruleId": "bar_path_vertical", "result": "meets", "explanation": "The bar moved sideways by 12% of your foot length, within the app's 25% allowance for a vertical path.", "feedback": [], "uncertainty": "The 25% allowance is an app assumption." },
+      { "rep": 1, "ruleId": "hip_drive", "result": "meets", "explanation": "Your back angle rose by 3 degrees early in the ascent, within the app's 10-degree limit, so the hips drove up first.", "feedback": [], "uncertainty": "The back angle uses the plate centre as a stand-in for the upper back." }
+    ]
+  },
+  "case3": {
+    "summary": "One rep was analysed. The bar stayed over the middle of the foot, the path was vertical and your hips led out of the bottom. Depth could not be called: your hip finished almost exactly level with your knee, closer than the app can measure, so aim to sit clearly below the top of the kneecap (p. 33). Stance, knees, gaze, bar placement and grip need another camera angle.",
+    "findings": [
+      { "rep": 1, "ruleId": "depth", "result": "cannot_assess", "explanation": "Your hip finished 1% of thigh length below your knee, which is inside the 4.3% measurement noise, so the app cannot tell whether the rep was below parallel.", "feedback": [], "uncertainty": "The difference is smaller than the landmark noise; a clearer side view or a deeper rep would settle it." },
+      { "rep": 1, "ruleId": "bar_over_midfoot", "result": "meets", "explanation": "At the bottom the bar was 5% of your foot length in front of the midfoot, inside the app's 25% allowance.", "feedback": [], "uncertainty": "The 25% allowance is an app assumption." },
+      { "rep": 1, "ruleId": "bar_path_vertical", "result": "meets", "explanation": "The bar moved sideways by 12% of your foot length, within the app's 25% allowance.", "feedback": [], "uncertainty": "The 25% allowance is an app assumption." },
+      { "rep": 1, "ruleId": "hip_drive", "result": "meets", "explanation": "Your back angle rose by 3 degrees early in the ascent, within the app's 10-degree limit.", "feedback": [], "uncertainty": "The 10-degree limit is an app assumption." }
+    ]
+  },
+  "case4": {
+    "summary": "One rep was found, but the camera was not side-on, so none of the checks could be made: angles, depth and bar position would all be distorted. Film again from directly side-on at about hip height. Stance, knees, gaze, bar placement and grip need a different view in any case.",
+    "findings": [
+      { "rep": 1, "ruleId": "depth", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so depth measured from the video would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." },
+      { "rep": 1, "ruleId": "bar_over_midfoot", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so the bar's position over the foot would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." },
+      { "rep": 1, "ruleId": "bar_path_vertical", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so sideways bar movement cannot be measured reliably.", "feedback": [], "uncertainty": "Re-film from directly side-on." },
+      { "rep": 1, "ruleId": "hip_drive", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so the back angle would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." }
+    ]
+  },
+  "case5": {
+    "summary": "One rep was analysed. Depth was good and your hips led out of the bottom. The main thing to fix is the bar: it sat well in front of the middle of your foot and drifted, so keep it balanced over the midfoot all the way down and up (p. 32). Stance, knees, gaze, bar placement and grip need another camera angle.",
+    "findings": [
+      { "rep": 1, "ruleId": "depth", "result": "meets", "explanation": "Your hip was below your knee by 15% of thigh length at the bottom, more than the 4.3% measurement noise.", "feedback": [], "uncertainty": "Joint centres stand in for the hip crease and kneecap." },
+      { "rep": 1, "ruleId": "bar_over_midfoot", "result": "does_not_meet", "explanation": "At the bottom the bar was 60% of your foot length in front of the midfoot, beyond the app's 25% allowance.", "feedback": [ { "text": "Keep the bar balanced over the middle of the foot all the way down and up; your weight should stay over the middle of the feet.", "refPage": 32 } ], "uncertainty": "The 25% allowance is an app assumption, and the document notes that with light weights the bar can sit forward of the midfoot in a stable position (p. 8); the load is unknown." },
+      { "rep": 1, "ruleId": "bar_path_vertical", "result": "does_not_meet", "explanation": "The bar moved sideways by 55% of your foot length during the rep, beyond the app's 25% allowance for a vertical path.", "feedback": [ { "text": "Forward or backward drift of the bar is wasted effort; keep it moving straight up and down over the midfoot.", "refPage": 6 } ], "uncertainty": "The 25% allowance is an app assumption." },
+      { "rep": 1, "ruleId": "hip_drive", "result": "meets", "explanation": "Your back angle rose by 3 degrees early in the ascent, within the app's 10-degree limit.", "feedback": [], "uncertainty": "The back angle uses the plate centre as a stand-in for the upper back." }
+    ]
+  },
+  "case6": {
+    "summary": "One rep was analysed. Depth was good and the bar stayed over the middle of the foot on a vertical path. The main thing to fix is hip drive: your chest came up first out of the bottom, so think about driving your hips straight up (p. 23). Stance, knees, gaze, bar placement and grip need another camera angle.",
+    "findings": [
+      { "rep": 1, "ruleId": "depth", "result": "meets", "explanation": "Your hip was below your knee by 15% of thigh length at the bottom, more than the 4.3% measurement noise.", "feedback": [], "uncertainty": "Joint centres stand in for the hip crease and kneecap." },
+      { "rep": 1, "ruleId": "bar_over_midfoot", "result": "meets", "explanation": "At the bottom the bar was 5% of your foot length in front of the midfoot, inside the app's 25% allowance.", "feedback": [], "uncertainty": "The 25% allowance is an app assumption." },
+      { "rep": 1, "ruleId": "bar_path_vertical", "result": "meets", "explanation": "The bar moved sideways by 12% of your foot length, within the app's 25% allowance.", "feedback": [], "uncertainty": "The 25% allowance is an app assumption." },
+      { "rep": 1, "ruleId": "hip_drive", "result": "does_not_meet", "explanation": "Your back angle rose by 18 degrees early in the ascent, from 57 to 75 degrees, more than the app's 10-degree limit, so your chest lifted before your hips drove up.", "feedback": [ { "text": "Drive your hips straight up out of the bottom instead of lifting your chest, and keep looking at a spot on the floor.", "refPage": 23 }, { "text": "Lifting the chest kills your power out of the bottom by making your back angle too vertical.", "refPage": 35 } ], "uncertainty": "The 10-degree limit is an app assumption, and the back angle uses the plate centre as a stand-in for the upper back." }
+    ]
+  },
+  "case7": {
+    "summary": "One rep was analysed and depth was good: your hips went below your knees. The bar was not marked, so bar position, bar path and hip drive could not be checked; mark the plate to get those. Stance, knees, gaze, bar placement and grip need another camera angle.",
+    "findings": [
+      { "rep": 1, "ruleId": "depth", "result": "meets", "explanation": "Your hip was below your knee by 15% of thigh length at the bottom, more than the 4.3% measurement noise.", "feedback": [], "uncertainty": "Joint centres stand in for the hip crease and kneecap." },
+      { "rep": 1, "ruleId": "bar_over_midfoot", "result": "cannot_assess", "explanation": "The bar was not marked, so its position over the foot was not measured.", "feedback": [], "uncertainty": "Mark the plate to get this check." },
+      { "rep": 1, "ruleId": "bar_path_vertical", "result": "cannot_assess", "explanation": "The bar was not marked, so its path was not measured.", "feedback": [], "uncertainty": "Mark the plate to get this check." },
+      { "rep": 1, "ruleId": "hip_drive", "result": "cannot_assess", "explanation": "The back angle is measured from the hip to the plate, and the bar was not marked, so it could not be measured.", "feedback": [], "uncertainty": "Mark the plate to get this check." }
+    ]
+  },
+  "case8": {
+    "summary": "One rep was analysed and it met all four side-view checks. Depth counts as met under the current rules, which accept a hip level with the knee within measurement noise; to be sure, sit clearly below the top of the kneecap (p. 33). Stance, knees, gaze, bar placement and grip need another camera angle.",
+    "findings": [
+      { "rep": 1, "ruleId": "depth", "result": "meets", "explanation": "Your hip finished 1% of thigh length below your knee, within the 4.3% measurement noise; the current rules count a result inside the noise as meeting the criterion.", "feedback": [], "uncertainty": "Counting a within-noise result as met is an app rule, not a document requirement; the hip may actually have been slightly above parallel." },
+      { "rep": 1, "ruleId": "bar_over_midfoot", "result": "meets", "explanation": "At the bottom the bar was 5% of your foot length in front of the midfoot, inside the app's 25% allowance.", "feedback": [], "uncertainty": "The 25% allowance is an app assumption." },
+      { "rep": 1, "ruleId": "bar_path_vertical", "result": "meets", "explanation": "The bar moved sideways by 12% of your foot length, within the app's 25% allowance.", "feedback": [], "uncertainty": "The 25% allowance is an app assumption." },
+      { "rep": 1, "ruleId": "hip_drive", "result": "meets", "explanation": "Your back angle rose by 3 degrees early in the ascent, within the app's 10-degree limit.", "feedback": [], "uncertainty": "The 10-degree limit is an app assumption." }
+    ]
+  },
+  "common": {
+    "summary": "Two reps were analysed, and on both your hips drove up out of the bottom without the chest lifting first. The main thing to fix is the bar position: it sat in front of the middle of your foot and drifted forward and back, so keep it balanced over the midfoot all the way down and up (p. 32). Depth could not be called because your hip finished within measurement noise of your knee, and stance, knees, gaze, bar placement and grip need another camera angle.",
+    "findings": [
+      { "rep": 1, "ruleId": "depth", "result": "cannot_assess", "explanation": "Your hip finished level with your knee (0.1% of thigh length below it), inside the 4.3% measurement noise, so the app cannot tell whether the rep was below parallel.", "feedback": [], "uncertainty": "The difference is far smaller than the landmark noise, and joint centres stand in for the hip crease and kneecap." },
+      { "rep": 1, "ruleId": "bar_over_midfoot", "result": "does_not_meet", "explanation": "At the bottom the bar was 37% of your foot length in front of the midfoot, beyond the app's 25% allowance.", "feedback": [ { "text": "Keep the bar balanced over the middle of the foot all the way down and up; your weight should stay over the middle of the feet.", "refPage": 32 } ], "uncertainty": "The 25% allowance is an app assumption, and with a light weight the document says the bar can sit forward of the midfoot in a stable position (p. 8)." },
+      { "rep": 1, "ruleId": "bar_path_vertical", "result": "does_not_meet", "explanation": "The bar moved sideways by 35% of your foot length during the rep, beyond the app's 25% allowance for a vertical path.", "feedback": [ { "text": "Any forward or backward drift of the bar is wasted effort; keep it moving straight up and down over the midfoot.", "refPage": 6 } ], "uncertainty": "The 25% allowance is an app assumption; perspective can shift the plate slightly because it is nearer the camera than the feet." },
+      { "rep": 1, "ruleId": "hip_drive", "result": "meets", "explanation": "Your back angle rose by 3.8 degrees in the first part of the ascent, within the app's 10-degree limit, so the hips led.", "feedback": [], "uncertainty": "The back angle is estimated from the hip to the plate centre." },
+      { "rep": 2, "ruleId": "depth", "result": "cannot_assess", "explanation": "Your hip finished 2.5% of thigh length above your knee, inside the 4.3% measurement noise, so the app cannot tell whether the rep reached parallel.", "feedback": [], "uncertainty": "The hip may have been slightly above parallel, but the difference is within the noise." },
+      { "rep": 2, "ruleId": "bar_over_midfoot", "result": "does_not_meet", "explanation": "At the bottom the bar was 28% of your foot length in front of the midfoot, just beyond the app's 25% allowance.", "feedback": [ { "text": "Keep the bar balanced over the middle of the foot all the way down and up; your weight should stay over the middle of the feet.", "refPage": 32 } ], "uncertainty": "This is close to the app's 25% allowance, which is an app assumption; with a light weight the bar can sit forward in a stable position (p. 8)." },
+      { "rep": 2, "ruleId": "bar_path_vertical", "result": "does_not_meet", "explanation": "The bar moved sideways by 41% of your foot length during the rep, beyond the app's 25% allowance.", "feedback": [ { "text": "Any forward or backward drift of the bar is wasted effort; keep it moving straight up and down over the midfoot.", "refPage": 6 } ], "uncertainty": "The 25% allowance is an app assumption." },
+      { "rep": 2, "ruleId": "hip_drive", "result": "meets", "explanation": "Your back angle rose by 4 degrees early in the ascent, within the app's 10-degree limit.", "feedback": [], "uncertainty": "The back angle is estimated from the hip to the plate centre." }
+    ]
+  },
+  "oblique": {
+    "summary": "Three reps were found, but the camera was not side-on for any of them, so none of the checks could be made reliably. Film again from directly side-on at about hip height and the app can check depth, bar position, bar path and hip drive. Stance, knees, gaze, bar placement and grip need a different view in any case.",
+    "findings": [
+      { "rep": 1, "ruleId": "depth", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so depth would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." },
+      { "rep": 1, "ruleId": "bar_over_midfoot", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so the bar's position over the foot would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." },
+      { "rep": 1, "ruleId": "bar_path_vertical", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so sideways bar movement would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." },
+      { "rep": 1, "ruleId": "hip_drive", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so the back angle would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." },
+      { "rep": 2, "ruleId": "depth", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so depth would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." },
+      { "rep": 2, "ruleId": "bar_over_midfoot", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so the bar's position over the foot would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." },
+      { "rep": 2, "ruleId": "bar_path_vertical", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so sideways bar movement would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." },
+      { "rep": 2, "ruleId": "hip_drive", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so the back angle would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." },
+      { "rep": 3, "ruleId": "depth", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so depth would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." },
+      { "rep": 3, "ruleId": "bar_over_midfoot", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so the bar's position over the foot would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." },
+      { "rep": 3, "ruleId": "bar_path_vertical", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so sideways bar movement would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." },
+      { "rep": 3, "ruleId": "hip_drive", "result": "cannot_assess", "explanation": "The camera is not side-on for this rep, so the back angle would be distorted.", "feedback": [], "uncertainty": "Re-film from directly side-on." }
+    ]
+  }
+}

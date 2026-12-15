@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
-import { trackBar, type BarPoint } from "./analysis/barTracker";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { findPlate, trackBar, type BarPoint } from "./analysis/barTracker";
 import { measure, type Measurements, type Px } from "./analysis/measure";
 import { BarMarker } from "./components/BarMarker";
 import { PoseOverlayPlayer, type SeekRequest } from "./components/PoseOverlayPlayer";
 import { RepList } from "./components/RepList";
 import { AssessmentView } from "./components/AssessmentView";
+import { CHECKS, NOT_CHECKED } from "./ui/checks";
 import { UPLOAD_LIMITS, UploadError, validateVideo, type VideoMeta } from "./lib/videoValidation";
 import { getLandmarker, runPose, type GrayFrames, type PoseTrack } from "./pose/runPose";
 import { pickCameraSide, SIDE_INDICES, type Side } from "./pose/side";
@@ -51,6 +52,13 @@ export default function App() {
   const [seek, setSeek] = useState<SeekRequest | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const playerRef = useRef<HTMLDivElement>(null);
+
+  /** Jumps the video to a moment and brings it into view. */
+  function showFrame(timeSec: number) {
+    setSeek({ timeSec, nonce: Date.now() });
+    playerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 
   async function handleFile(file: File) {
     abortRef.current?.abort();
@@ -116,7 +124,7 @@ export default function App() {
     <main className="app">
       <header>
         <h1>Squat Check</h1>
-        <p className="tagline">Upload a side-view video of your barbell squats and get feedback on each rep, with evidence.</p>
+        <p className="tagline">Film your barbell squat from the side. See which reps drift from good form, with the frame as proof, and get one thing to fix on your next set.</p>
       </header>
 
       {(stage.kind === "idle" || stage.kind === "error") && (
@@ -143,14 +151,30 @@ export default function App() {
             />
             <strong>Choose a video</strong> or drop it here
           </label>
+          <ol className="how">
+            <li><b>Upload</b> a side-view video of one set.</li>
+            <li><b>Click the weight plate</b> so we can follow the bar.</li>
+            <li><b>Get a rep-by-rep check</b> against a reference squat guide, with the one cue to try next set.</li>
+          </ol>
+          <div className="scope">
+            <div>
+              <h2>What we check</h2>
+              <ul>{Object.entries(CHECKS).map(([id, c]) => <li key={id}><b>{c.name}:</b> {c.what}</li>)}</ul>
+            </div>
+            <div>
+              <h2>What we can't check</h2>
+              <p className="muted">These need a front, rear or close-up view, so a side video can't judge them:</p>
+              <ul>{Object.entries(NOT_CHECKED).map(([id, name]) => <li key={id}>{name}</li>)}</ul>
+            </div>
+          </div>
           <div className="requirements">
-            <h2>Before you upload</h2>
+            <h2>How to film it</h2>
             <ul>
-              <li><b>Formats:</b> MP4, WebM or MOV (H.264). Up to 100 MB.</li>
-              <li><b>Length:</b> 2 to 60 seconds. One set; multiple reps are fine.</li>
-              <li><b>Camera:</b> side view, at about hip height, with the camera still.</li>
-              <li><b>Framing:</b> the whole body and both ends of the bar in frame for every rep.</li>
-              <li><b>Privacy:</b> the video is analysed in your browser and is never uploaded. Only the measured numbers (angles, distances, times) are sent to the server to write the feedback.</li>
+              <li><b>From the side, at about hip height.</b> Depth and bar path are measured sideways; an angled camera distorts them.</li>
+              <li><b>Camera still.</b> A moving camera looks like a moving bar.</li>
+              <li><b>Whole body and the plate in frame for every rep.</b> We need your hips, knees, feet and the plate visible.</li>
+              <li><b>One set, 2 to 60 seconds.</b> MP4, WebM or MOV, up to 100 MB.</li>
+              <li><b>Private:</b> the video is analysed in your browser and never uploaded. Only the measured numbers (angles, distances, times) go to the server to write the feedback.</li>
             </ul>
           </div>
           <div className="sample">
@@ -189,44 +213,67 @@ export default function App() {
 
       {stage.kind === "done" && (
         <section className="card results">
-          <PoseOverlayPlayer
-            videoUrl={stage.analysis.video.url}
-            track={stage.analysis.track}
-            side={stage.analysis.side}
-            measurements={stage.measurements}
-            bar={stage.bar}
-            seek={seek}
-          />
-          <div className="legend">
-            <span><i className="dot sure" /> Tracked point</span>
-            <span><i className="dot unsure" /> Uncertain point (low visibility)</span>
-            <span><i className="line depth" /> Knee line at the bottom of a rep</span>
-            {stage.bar && <span><i className="line bar" /> Bar path (tracked plate centre)</span>}
-            {stage.bar && <span><i className="line midfoot" /> Midfoot at the bottom of a rep</span>}
+          <div className="results-head">
+            <h2>Your results</h2>
+            <p className="muted">
+              {stage.measurements.reps.length} rep{stage.measurements.reps.length === 1 ? "" : "s"} found in {stage.analysis.fileName}
+              {!stage.bar && stage.measurements.reps.length > 0 && " · plate not marked, so bar checks are skipped"}
+            </p>
           </div>
-          <AssessmentView
-            measurements={stage.measurements}
-            onShowFrame={(timeSec) => setSeek({ timeSec, nonce: Date.now() })}
-          />
-          <h2 className="section-title">Measurements</h2>
-          <RepList
-            measurements={stage.measurements}
-            onShowFrame={(timeSec) => setSeek({ timeSec, nonce: Date.now() })}
-          />
-          <dl className="facts">
-            <div><dt>Side facing camera</dt><dd>{stage.analysis.side}</dd></div>
-            <div><dt>Mean landmark visibility</dt><dd>{stage.analysis.meanVisibility.toFixed(2)}</dd></div>
-            <div><dt>Frames analysed</dt><dd>{stage.analysis.track.frames.length} at {stage.analysis.track.fps} fps</dd></div>
-            <div><dt>Processing time</dt><dd>{stage.analysis.seconds.toFixed(1)} s</dd></div>
-          </dl>
-          <div className="actions">
-            <button onClick={reset}>Analyse another video</button>
-            {stage.analysis.base.reps.length > 0 && (
-              <button className="secondary" onClick={() => setStage({ kind: "markBar", analysis: stage.analysis })}>
-                Re-mark the bar
-              </button>
-            )}
+          {stage.measurements.problems.map((p) => <div className="notice" key={p}>{p}</div>)}
+          {stage.measurements.reps.length > 0 ? (
+            <AssessmentView
+              measurements={stage.measurements}
+              onShowFrame={showFrame}
+              player={
+                <div ref={playerRef} className="player-wrap">
+                  <PoseOverlayPlayer
+                    videoUrl={stage.analysis.video.url}
+                    track={stage.analysis.track}
+                    side={stage.analysis.side}
+                    measurements={stage.measurements}
+                    bar={stage.bar}
+                    seek={seek}
+                  />
+                  <div className="legend">
+                    <span><i className="dot sure" /> Tracked point</span>
+                    <span><i className="dot unsure" /> Uncertain point</span>
+                    <span><i className="line depth" /> Knee level at the bottom</span>
+                    {stage.bar && <span><i className="line bar" /> Bar path</span>}
+                    {stage.bar && <span><i className="line midfoot" /> Mid-foot at the bottom</span>}
+                  </div>
+                </div>
+              }
+            />
+          ) : (
+            <div className="main-fix none">
+              <p className="eyebrow">Your result</p>
+              <h2>No reps found</h2>
+              <p>We tracked your body but didn't see a full squat (down and back up). Check that the whole set is in the video and the camera is side-on, then try again.</p>
+            </div>
+          )}
+          <div className="next-step">
+            <h2>Next set</h2>
+            <p>Work on one cue at a time. Try it on your next set, film from the same spot, and upload the new video to see whether the scorecard changes.</p>
+            <div className="actions">
+              <button onClick={reset}>Analyse another video</button>
+              {stage.analysis.base.reps.length > 0 && (
+                <button className="secondary" onClick={() => setStage({ kind: "markBar", analysis: stage.analysis })}>
+                  Re-mark the plate
+                </button>
+              )}
+            </div>
           </div>
+          <details className="raw">
+            <summary>Raw measurements</summary>
+            <RepList measurements={stage.measurements} onShowFrame={showFrame} />
+            <dl className="facts">
+              <div><dt>Side facing camera</dt><dd>{stage.analysis.side}</dd></div>
+              <div><dt>Mean landmark visibility</dt><dd>{stage.analysis.meanVisibility.toFixed(2)}</dd></div>
+              <div><dt>Frames analysed</dt><dd>{stage.analysis.track.frames.length} at {stage.analysis.track.fps} fps</dd></div>
+              <div><dt>Processing time</dt><dd>{stage.analysis.seconds.toFixed(1)} s</dd></div>
+            </dl>
+          </details>
         </section>
       )}
     </main>
@@ -248,6 +295,14 @@ function BarMarkStep({ analysis, onDone }: { analysis: Analysis; onDone: (a: Ana
     : { x: track.width / 2, y: track.height / 3 };
   // A 45 cm plate is about 1.2 thigh lengths across; start with that and let the user adjust.
   const radius = Math.round(shot.thighLength * 0.6);
+  // The plate centre can sit a plate-radius or more from the shoulder, so search around it for the
+  // actual rim instead of offering the shoulder as the mark.
+  const { x: cx, y: cy } = centre;
+  const found = useMemo(() => {
+    const t = shot.thighLength;
+    return findPlate(gray, frameIndex, { x: cx, y: cy }, radius, { left: t, right: t, up: 1.2 * t, down: 0.5 * t });
+  }, [gray, frameIndex, cx, cy, radius, shot.thighLength]);
+  const suggestion = found ? { centre: { x: found.x, y: found.y }, radius: Math.round(found.radius) } : { centre, radius };
 
   return (
     <BarMarker
@@ -255,7 +310,8 @@ function BarMarkStep({ analysis, onDone }: { analysis: Analysis; onDone: (a: Ana
       timeSec={track.frames[frameIndex].timeSec}
       videoWidth={track.width}
       videoHeight={track.height}
-      suggestion={{ centre, radius }}
+      suggestion={suggestion}
+      found={found !== null}
       radiusRange={[Math.round(shot.thighLength * 0.2), Math.round(shot.thighLength * 1.2)]}
       onConfirm={(c, r) => onDone(analysis, trackBar(gray, frameIndex, c, r))}
       onSkip={() => onDone(analysis, null)}
